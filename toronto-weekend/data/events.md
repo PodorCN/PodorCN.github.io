@@ -3,8 +3,8 @@ title: Toronto Weekend
 weekend: 2026-12-05
 dates: Saturday Dec 5 – Sunday Dec 6
 updated: 2026-11-30
-weather_saturday: 12°C / 5°C · Light drizzle, 84% chance of rain
-weather_sunday: 15°C / 4°C · Moderate rain, 92% chance of rain
+weather_saturday: 11°C / 2°C · Overcast, 14% chance of rain
+weather_sunday: 14°C / 5°C · Moderate rain, 100% chance of rain
 source: Mirvish, National Ballet of Canada, TSO, Canadian Stage, AGO, ROM, One of a Kind, Distillery Winter Village, Harbourfront Centre, Church of the Holy Trinity / Open-Meteo
 ---
 
