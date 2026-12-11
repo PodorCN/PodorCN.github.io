@@ -3,8 +3,8 @@ title: Toronto Weekend
 weekend: 2026-12-12
 dates: Saturday Dec 12 – Sunday Dec 13
 updated: 2026-12-08
-weather_saturday: 7°C / 0°C · Overcast, 0% chance of rain
-weather_sunday: 9°C / 7°C · Moderate drizzle, 71% chance of rain
+weather_saturday: 8°C / 0°C · Overcast, 2% chance of rain
+weather_sunday: 8°C / 7°C · Light rain, 84% chance of rain
 source: TO Live, Mirvish, National Ballet of Canada, Canadian Stage, Shaw Festival at Harbourfront, AGO, ROM, The Distillery Winter Village, Holiday Fair in the Square, Cavalcade of Lights, Harbourfront Centre, Casa Loma, The Christmas Story / Open-Meteo
 ---
 
