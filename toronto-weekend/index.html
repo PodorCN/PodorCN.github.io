@@ -1,64 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Toronto Weekend · PodorM</title>
-<link rel="stylesheet" href="styles.css">
+<title>多伦多周末活动 · PodorM</title>
+<meta name="description" content="每周更新多伦多周末大型活动、Downtown 临时出行影响与已核实 Downtown 周末优惠。">
+<link rel="icon" type="image/svg+xml" href="../assets/podor-color.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" onerror="window.__leafletCssFailed=true">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="header-links">
-    <a href="../index.html" class="brand">PodorM</a>
-    <span class="brand-divider">/</span>
-    <a href="./" class="brand current">Toronto Weekend</a>
-  </div>
-  <nav>
-    <a href="#overview">Overview</a>
-    <a href="#events">Events</a>
-    <a href="../daily-scoop/">Daily Scoop</a>
-    <a href="../index.html">Home</a>
-  </nav>
-</header>
-
-<main>
-  <section id="overview" class="hero">
-    <p class="kicker">Weekend Toronto</p>
-    <h1 id="page-title">Toronto Weekend</h1>
-    <p id="page-dates" class="hero-dates">Loading dates…</p>
-    <p id="page-meta" class="hero-meta"></p>
-    <div class="weather-grid">
-      <div class="weather-card">
-        <span class="weather-day">Saturday</span>
-        <span id="weather-saturday" class="weather-value">—</span>
+<div class="page-wrapper">
+  <header class="top-bar-band">
+    <div class="container top-bar">
+      <div class="top-date-wrap">
+        <span id="edition-date" class="edition-date">正在加载周末日期…</span>
       </div>
-      <div class="weather-card">
-        <span class="weather-day">Sunday</span>
-        <span id="weather-sunday" class="weather-value">—</span>
+      <div class="top-actions">
+        <span id="refresh-status" class="refresh-status" aria-live="polite"></span>
+        <button id="refresh-btn" class="refresh-btn" type="button">
+          <svg class="refresh-icon" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13.5 8a5.5 5.5 0 1 1-1.35-3.6" />
+            <path d="M13.5 2.75v2.75h-2.75" />
+          </svg>
+          <span class="refresh-btn-label">更新</span>
+        </button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section id="events" class="events-section">
-    <div class="toolbar" id="toolbar" hidden>
-      <div class="filter-group" id="day-filters"></div>
-      <div class="filter-group" id="section-filters"></div>
+  <main>
+    <section id="verdict-block" class="verdict-band tone-calm" aria-live="polite">
+      <div class="container verdict-grid">
+        <div class="verdict-main">
+          <h1 id="verdict-headline" class="verdict-headline">正在加载周末简报…</h1>
+          <p id="verdict-highlight" class="verdict-highlight"></p>
+        </div>
+
+        <nav class="verdict-metrics" aria-label="板块速览">
+          <a href="#section-events" class="metric-col metric-events">
+            <span class="metric-label">大活动</span>
+            <span id="count-events" class="metric-num">—</span>
+          </a>
+          <a href="#section-impacts" class="metric-col metric-impacts">
+            <span class="metric-label">出行影响</span>
+            <span id="count-impacts" class="metric-num">—</span>
+          </a>
+          <a href="#section-deals" class="metric-col metric-deals">
+            <span class="metric-label">Downtown 优惠</span>
+            <span id="count-deals" class="metric-num">—</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="map-section" class="map-band" aria-label="Downtown 多伦多地图">
+      <div class="container">
+        <div class="map-header-inner">
+          <div class="map-legend">
+            <span class="legend-item"><i class="legend-line is-major"></i>重要封路</span>
+            <span class="legend-item"><i class="legend-line is-moderate"></i>一般封路</span>
+            <span class="legend-item"><i class="legend-line is-ttc"></i>TTC 调整</span>
+            <span class="legend-item"><i class="legend-dot is-event"></i>大活动</span>
+          </div>
+          <div class="map-controls">
+            <span id="map-mode-note" class="map-mode-note" hidden></span>
+            <button id="map-reset-btn" class="map-reset-btn" type="button">重置视野</button>
+          </div>
+        </div>
+        <div id="downtown-map" class="downtown-map" role="region" aria-label="Downtown 出行影响与活动位置地图"></div>
+      </div>
+    </section>
+
+    <div class="ledger-band">
+      <div class="container">
+        <section id="section-impacts" class="ledger-section section-impacts">
+          <div class="section-head">
+            <div class="section-head-row">
+              <h2 class="section-title">出行影响</h2>
+              <span class="section-note">Downtown 临时变动 · 仅封路与 TTC</span>
+            </div>
+            <div class="section-rule" aria-hidden="true"></div>
+          </div>
+          <ol id="impacts-list" class="flat-list">
+            <li class="empty-row">正在核对 Downtown 临时封路与 TTC 通告…</li>
+          </ol>
+        </section>
+
+        <section id="section-events" class="ledger-section section-events">
+          <div class="section-head">
+            <div class="section-head-row">
+              <h2 class="section-title">大活动</h2>
+              <span class="section-note">全市大型活动</span>
+            </div>
+            <div class="section-rule" aria-hidden="true"></div>
+          </div>
+          <ol id="events-list" class="flat-list">
+            <li class="empty-row">正在加载全市大型活动…</li>
+          </ol>
+        </section>
+
+        <section id="section-deals" class="ledger-section section-deals">
+          <div class="section-head">
+            <div class="section-head-row">
+              <h2 class="section-title">Downtown 优惠</h2>
+              <span class="section-note">已核实 · 本周末有效</span>
+            </div>
+            <div class="section-rule" aria-hidden="true"></div>
+          </div>
+          <ul id="deals-list" class="flat-list">
+            <li class="empty-row">正在核实 Downtown 周末优惠…</li>
+          </ul>
+        </section>
+      </div>
     </div>
-    <div id="sections" class="sections">
-      <p class="loading">Loading events…</p>
+  </main>
+
+  <footer class="footer-band">
+    <div class="container bottom-reminder">
+      <span id="reminder-text">每周五 16:00（America/Toronto）自动刷新 · 出行前请以市府及 TTC 实时通告为准</span>
+      <span class="footer-right">
+        <span id="updated-stamp" class="updated-stamp"></span>
+        <a href="../index.html" class="back-home">PodorM</a>
+      </span>
     </div>
-  </section>
-</main>
+  </footer>
+</div>
 
-<footer class="site-footer">
-  <div>
-    <span class="brand">PodorM / Toronto Weekend</span>
-    <span id="footer-updated"></span>
-  </div>
-  <a href="../index.html">← Back to home</a>
-</footer>
-
-<script src="script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" onerror="window.__leafletJsFailed=true"></script>
+<script src="filters.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

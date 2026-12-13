@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多伦多周末活动 · 小组件</title>
+<link rel="icon" type="image/svg+xml" href="../assets/podor-color.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ebf0e9;
+    --paper-bright: #f4f7f2;
+    --rule: #cdd7ca;
+    --rule-strong: #b4c1b1;
+    --ink: #16201b;
+    --ink-secondary: #415049;
+    --ink-muted: #68776f;
+    --alert: #c23526;
+    --amber: #b6680e;
+    --sky: #1a6da8;
+    --accent: #16201b;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: #dde4db;
+    color: var(--ink);
+    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .widget-frame {
+    width: 364px;
+    height: 384px;
+    background: var(--paper-bright);
+    border: 1px solid var(--rule-strong);
+    border-radius: 16px;
+    padding: 16px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .widget-frame.tone-alert { --accent: var(--alert); }
+  .widget-frame.tone-caution { --accent: var(--amber); }
+  .widget-frame.tone-calm { --accent: var(--sky); }
+
+  .widget-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--rule);
+    flex-shrink: 0;
+  }
+
+  .widget-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .widget-counts {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .widget-verdict-wrap {
+    margin: 11px 0 10px;
+    padding-left: 11px;
+    border-left: 3px solid var(--accent);
+    flex-shrink: 0;
+  }
+
+  .widget-verdict {
+    margin: 0;
+    font-family: "Noto Serif SC", serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .widget-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .widget-row {
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* 无粉嫩圆角底色胶囊，改用纯字排版微标签 */
+  .widget-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .widget-kicker.is-impact { color: var(--alert); }
+  .widget-kicker.is-event { color: var(--sky); }
+  .widget-kicker.is-deal { color: var(--amber); }
+
+  /* 过长标题不截断：自然换行，放不下的行由脚本直接略过 */
+  .widget-row-title {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.42;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .widget-link {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--ink-muted);
+    padding-bottom: 1px;
+  }
+
+  .widget-link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<article id="widget-frame" class="widget-frame" aria-label="多伦多周末活动大号小组件">
+  <header class="widget-top">
+    <span id="widget-date" class="widget-date">加载中…</span>
+    <span id="widget-counts" class="widget-counts"></span>
+  </header>
+  <div class="widget-verdict-wrap">
+    <h1 id="widget-verdict" class="widget-verdict">正在加载…</h1>
+  </div>
+  <div id="widget-body" class="widget-body"></div>
+</article>
+
+<a class="widget-link" href="./">打开完整周末简报</a>
+
+<script src="filters.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function makeWidgetRow(kickerText, kickerClass, titleText) {
+    const row = document.createElement("div");
+    row.className = "widget-row";
+
+    const kicker = document.createElement("span");
+    kicker.className = `widget-kicker ${kickerClass}`;
+    kicker.textContent = kickerText;
+
+    const title = document.createElement("p");
+    title.className = "widget-row-title";
+    title.textContent = titleText;
+
+    row.append(kicker, title);
+    return row;
+  }
+
+  async function renderWidget() {
+    const res = await fetch(`data/weekend.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const raw = await res.json();
+    const edition = window.WeekendFilters.filterAndPrepareEdition(raw);
+
+    const frame = document.getElementById("widget-frame");
+    frame.classList.remove("tone-alert", "tone-caution", "tone-calm");
+    frame.classList.add(`tone-${edition.verdict.tone || "calm"}`);
+
+    document.getElementById("widget-date").textContent = edition.shortDateLabel || edition.dateLabel;
+    const c = edition.verdict.counts;
+    document.getElementById("widget-counts").textContent = `影响 ${c.impacts} · 活动 ${c.events} · 优惠 ${c.deals}`;
+    document.getElementById("widget-verdict").textContent = edition.verdict.headline;
+
+    const body = document.getElementById("widget-body");
+    body.textContent = "";
+
+    // 大尺寸小组件顺序：最要紧的出行影响 + 1 条 Downtown 优惠 + 大活动；
+    // 过长标题不截断，放不下的行直接略过。
+    const candidates = [];
+    edition.impacts.slice(0, 2).forEach((item) => {
+      candidates.push({
+        kicker: item.category === "ttc" ? "TTC" : "封路",
+        cls: "is-impact",
+        title: `${item.title}（${item.time}）`,
+      });
+    });
+    if (edition.deals.length > 0) {
+      const d = edition.deals[0];
+      candidates.push({
+        kicker: d.offerTag || "优惠",
+        cls: "is-deal",
+        title: `${d.title} · ${d.locationName || "Downtown"}`,
+      });
+    }
+    edition.events.slice(0, 3).forEach((item) => {
+      candidates.push({
+        kicker: "大活动",
+        cls: "is-event",
+        title: `${item.title} · ${item.locationName || ""}`,
+      });
+    });
+
+    candidates.forEach((cand) => {
+      const node = makeWidgetRow(cand.kicker, cand.cls, cand.title);
+      body.appendChild(node);
+      if (body.scrollHeight > body.clientHeight) {
+        body.removeChild(node);
+      }
+    });
+  }
+
+  renderWidget().catch((err) => {
+    document.getElementById("widget-verdict").textContent = "加载失败";
+    document.getElementById("widget-body").textContent = err.message;
+  });
+})();
+</script>
+</body>
+</html>

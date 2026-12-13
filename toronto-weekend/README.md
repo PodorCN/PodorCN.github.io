@@ -1,46 +1,35 @@
-# Toronto Weekend 周末多伦多
+# 多伦多周末活动（Toronto Weekend）
 
-这个 subpage 用来记录多伦多周末活动。数据放在 `data/events.md`，页面加载后会自动 parse 并渲染成不同板块。
+> Slug: `duo-lun-duo-zhou-mo-huo-dong` · 每周五 `16:00 (America/Toronto)` 自动刷新「本周六 + 周日」版本
 
-## 怎么更新
+回答三个核心问题：
+1. 本周末多伦多有什么大活动？（全市范围）
+2. Downtown 出行会不会受影响？（仅限 Downtown、仅限临时变动、不含 GO Transit 与长期工程）
+3. Downtown 有什么周末有效的打折促销？（一手页面核实）
 
-每天/每周末上传一个新的 `data/events.md` 覆盖旧文件即可。如果你想留档，也可以额外保存成 `data/2026-08-22.md` 之类的名字，但当前页面只读取 `data/events.md`（这是有意保持简单的约定）。
+## 页面结构与文件说明
 
-## Markdown 数据格式
+- [`index.html`](index.html) / [`styles.css`](styles.css) / [`script.js`](script.js) — 柔和灰绿底、Noto Serif SC 标题、等宽数字、扁平分隔线行列表、Leaflet + 静态 Downtown SVG 双模地图与双向定位。
+- [`widget.html`](widget.html) — 大尺寸主屏幕小组件预览（含 1 条 Downtown 优惠；超长标题不截断、放不下直接略过）。
+- [`filters.js`](filters.js) — 前端与 Node 共用的过滤/排序/同场馆图钉错开逻辑，与后端 Python 规则一致。
+- [`scripts/weekend_store.py`](scripts/weekend_store.py) — 实现 `saveWeekend` 与 `getWeekend` 存储与校验，在保存与读取阶段强制过滤 GO Transit 与长期施工。
+- [`data/weekend.json`](data/weekend.json) — 最新一期周末数据；[`data/editions/`](data/editions/) 存历期归档。
+- [`DATA_COLLECTION.md`](DATA_COLLECTION.md) — 每周刷新简报收集与核实规范。
 
-```md
----
-title: Toronto Weekend
-dates: Saturday Aug 22 – Sunday Aug 23
-updated: 2026-08-22
-weather_saturday: "24°C / 17°C · Light drizzle, 63% chance of rain"
-weather_sunday: "20°C / 15°C · Light to moderate rain, 48% chance of rain"
----
-
-## 板块名称（例如 Music & Nightlife）
-
-### 活动名称
-- **Day:** Saturday / Sunday
-- **When:** 8:00 PM
-- **Where:** 地点
-- **Cost:** 免费 / $20
-- **Info:** 一两句介绍
-- **Tags:** 标签1, 标签2
-- **Link:** [网站名称](https://example.com)
-```
-
-- `##` 是板块，`###` 是具体活动。
-- `Day` 可选，用来做 Saturday/Sunday 过滤。
-- 字段顺序随意，`When` / `Where` / `Cost` / `Info` / `Link` / `Tags` 都会被识别。
-- `weather_saturday` / `weather_sunday` 会显示在页面顶部，请用英文描述天气。
-- 也可以不用字段，直接在活动下面写普通段落/列表，页面会合并成描述。
-
-## 本地预览
-
-在项目根目录运行：
+## 常用命令
 
 ```bash
-python3 -m http.server 8000
-```
+# 1. 保存新一期研究数据（自动执行 GO 过滤 + 长期施工过滤 + 排序）
+python3 toronto-weekend/scripts/weekend_store.py save --input /path/to/edition.json
 
-然后打开 `http://localhost:8000/toronto-weekend/`。
+# 2. 读取最新一期（读取时再次执行 GO 与长期过滤）
+python3 toronto-weekend/scripts/weekend_store.py get
+
+# 3. 运行过滤与一致性测试
+python3 -m unittest discover -s toronto-weekend/scripts -p "test_*.py" -v
+node toronto-weekend/scripts/test_filters_parity.cjs
+
+# 4. 本地静态预览
+python3 -m http.server 8000
+# 访问 /toronto-weekend/（可附加 ?staticMap=1 测试静态 Downtown 地图）和 /toronto-weekend/widget.html
+```

@@ -1,0 +1,83 @@
+{
+  "id": "YYYY-MM-DD",
+  "weekendStart": "YYYY-MM-DD",
+  "weekendEnd": "YYYY-MM-DD",
+  "dateLabel": "YYYY年MM月DD日（周六）— MM月DD日（周日）",
+  "shortDateLabel": "MM月DD日 周六 – MM月DD日 周日",
+  "updatedAt": "YYYY-MM-DDTHH:MM:00-05:00",
+  "refreshStatus": "ready",
+  "items": [
+    {
+      "id": "impact-example-road",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "示例道路临时封闭",
+      "day": "周六、周日",
+      "time": "周六 12:00–22:00；周日 12:00–21:00",
+      "locationName": "Front St E（Cherry St 至 Trinity St）",
+      "startPoint": "Cherry St",
+      "endPoint": "Trinity St",
+      "dateRangeStart": "YYYY-MM-DD",
+      "dateRangeEnd": "YYYY-MM-DD",
+      "summary": "一两句话说明封闭原因与绕行建议。",
+      "sourceName": "City of Toronto",
+      "sourceUrl": "https://www.toronto.ca/",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [[[43.65242, -79.35634], [43.65178, -79.35968]]],
+        "pin": [43.65210, -79.35801]
+      }
+    },
+    {
+      "id": "impact-example-ttc",
+      "category": "ttc",
+      "severity": "moderate",
+      "subType": "ttc_early_closure",
+      "isEarlyClosure": true,
+      "title": "TTC Line 1 某区间周日提前收车",
+      "day": "仅周日",
+      "time": "周日 23:00 起至运营结束",
+      "locationName": "Line 1（Union Station 至 Bloor-Yonge Station）",
+      "startPoint": "Union Station",
+      "endPoint": "Bloor-Yonge Station",
+      "dateRangeStart": "YYYY-MM-DD",
+      "dateRangeEnd": "YYYY-MM-DD",
+      "summary": "一两句话说明停运区间与接驳巴士安排。",
+      "sourceName": "TTC 官方公告",
+      "sourceUrl": "https://www.ttc.ca/",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [[[43.6456, -79.3806], [43.6561, -79.3802], [43.6709, -79.3857]]],
+        "pin": [43.6561, -79.3802]
+      }
+    },
+    {
+      "id": "event-example",
+      "category": "event",
+      "title": "示例全市大型活动",
+      "day": "周六、周日",
+      "time": "周六、周日 12:00–22:00",
+      "locationName": "Nathan Phillips Square（100 Queen St W）",
+      "summary": "一两句话说明活动规模与亮点。",
+      "sourceName": "City of Toronto",
+      "sourceUrl": "https://www.toronto.ca/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [43.6525, -79.3835]
+      }
+    },
+    {
+      "id": "deal-example",
+      "category": "deal",
+      "offerTag": "买一送一",
+      "title": "示例商家：周末限定优惠",
+      "day": "周六、周日",
+      "time": "周六、周日营业时段",
+      "locationName": "CF Toronto Eaton Centre 门店（220 Yonge St）",
+      "summary": "注明核实后的有效日、适用门店及限制条款。",
+      "sourceName": "商家官方页面",
+      "sourceUrl": "https://example.com/"
+    }
+  ]
+}
