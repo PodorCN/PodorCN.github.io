@@ -1,4 +1,4 @@
-/* 多伦多周末活动 — Elevated Sage-Paper Almanac · Wide Editorial Broadsheet */
+/* Toronto Weekend — Elevated Sage-Paper Almanac · Wide Editorial Broadsheet */
 
 :root {
   --paper: #ebf0e9;
@@ -19,8 +19,8 @@
 
   --verdict-accent: var(--ink);
 
-  --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -43,7 +43,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15px;
-  line-height: 1.62;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -113,7 +113,7 @@ a {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -189,7 +189,7 @@ a {
 
 .verdict-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
   gap: 28px 48px;
   align-items: end;
 }
@@ -202,9 +202,9 @@ a {
 .verdict-headline {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(38px, 5.1vw, 64px);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-size: clamp(38px, 4.8vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -212,16 +212,16 @@ a {
 .verdict-highlight {
   margin-top: 14px;
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--ink-secondary);
   max-width: 66ch;
 }
 
 .highlight-kicker {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--verdict-accent);
   margin-right: 10px;
 }
@@ -601,7 +601,7 @@ a {
 }
 
 .list-row.is-deal {
-  grid-template-columns: 96px minmax(0, 1.55fr) minmax(280px, 0.95fr);
+  grid-template-columns: 112px minmax(0, 1.55fr) minmax(280px, 0.95fr);
 }
 
 .list-row:hover {
@@ -648,13 +648,14 @@ a {
 
 .deal-offer-callout {
   display: inline-block;
-  padding-top: 3px;
+  padding-top: 4px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
   color: var(--amber);
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .row-col-main {
@@ -673,7 +674,7 @@ a {
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
@@ -695,9 +696,10 @@ a {
 
 .row-title {
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 

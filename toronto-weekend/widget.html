@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>多伦多周末活动 · 小组件</title>
+<title>Toronto Weekend · Widget</title>
 <link rel="icon" type="image/svg+xml" href="../assets/podor-color.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --paper: #ebf0e9;
@@ -31,7 +31,7 @@
     padding: 24px 16px;
     background: #dde4db;
     color: var(--ink);
-    font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -41,8 +41,8 @@
   }
 
   .widget-frame {
-    width: 364px;
-    height: 384px;
+    width: 376px;
+    height: 392px;
     background: var(--paper-bright);
     border: 1px solid var(--rule-strong);
     border-radius: 16px;
@@ -76,7 +76,7 @@
 
   .widget-counts {
     font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     color: var(--ink-secondary);
     font-variant-numeric: tabular-nums;
@@ -91,10 +91,11 @@
 
   .widget-verdict {
     margin: 0;
-    font-family: "Noto Serif SC", serif;
-    font-size: 21px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 22px;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
     color: var(--ink);
   }
 
@@ -110,18 +111,17 @@
     padding: 8px 0;
     border-top: 1px solid var(--rule);
     display: grid;
-    grid-template-columns: 54px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     align-items: baseline;
     gap: 10px;
     flex-shrink: 0;
   }
 
-  /* 无粉嫩圆角底色胶囊，改用纯字排版微标签 */
   .widget-kicker {
     font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.03em;
     white-space: nowrap;
   }
 
@@ -129,11 +129,11 @@
   .widget-kicker.is-event { color: var(--sky); }
   .widget-kicker.is-deal { color: var(--amber); }
 
-  /* 过长标题不截断：自然换行，放不下的行由脚本直接略过 */
+  /* Never truncate long titles; overflowing rows are dropped cleanly by JS */
   .widget-row-title {
     margin: 0;
-    font-size: 13px;
-    line-height: 1.42;
+    font-size: 12.5px;
+    line-height: 1.4;
     font-weight: 500;
     color: var(--ink);
   }
@@ -154,20 +154,20 @@
 </head>
 <body>
 
-<article id="widget-frame" class="widget-frame" aria-label="多伦多周末活动大号小组件">
+<article id="widget-frame" class="widget-frame" aria-label="Toronto Weekend large widget">
   <header class="widget-top">
-    <span id="widget-date" class="widget-date">加载中…</span>
+    <span id="widget-date" class="widget-date">Loading…</span>
     <span id="widget-counts" class="widget-counts"></span>
   </header>
   <div class="widget-verdict-wrap">
-    <h1 id="widget-verdict" class="widget-verdict">正在加载…</h1>
+    <h1 id="widget-verdict" class="widget-verdict">Loading brief…</h1>
   </div>
   <div id="widget-body" class="widget-body"></div>
 </article>
 
-<a class="widget-link" href="./">打开完整周末简报</a>
+<a class="widget-link" href="./">Open full weekend brief</a>
 
-<script src="filters.js"></script>
+<script src="filters.js?v=3"></script>
 <script>
 (function () {
   "use strict";
@@ -200,33 +200,33 @@
 
     document.getElementById("widget-date").textContent = edition.shortDateLabel || edition.dateLabel;
     const c = edition.verdict.counts;
-    document.getElementById("widget-counts").textContent = `影响 ${c.impacts} · 活动 ${c.events} · 优惠 ${c.deals}`;
+    document.getElementById("widget-counts").textContent = `${c.impacts} impacts · ${c.events} events · ${c.deals} deals`;
     document.getElementById("widget-verdict").textContent = edition.verdict.headline;
 
     const body = document.getElementById("widget-body");
     body.textContent = "";
 
-    // 大尺寸小组件顺序：最要紧的出行影响 + 1 条 Downtown 优惠 + 大活动；
-    // 过长标题不截断，放不下的行直接略过。
+    // Large widget: top travel impacts + 1 verified Downtown deal + major events;
+    // never truncate titles—omit any row that does not fit cleanly.
     const candidates = [];
     edition.impacts.slice(0, 2).forEach((item) => {
       candidates.push({
-        kicker: item.category === "ttc" ? "TTC" : "封路",
+        kicker: item.category === "ttc" ? "TTC" : "CLOSURE",
         cls: "is-impact",
-        title: `${item.title}（${item.time}）`,
+        title: `${item.title} (${item.time})`,
       });
     });
     if (edition.deals.length > 0) {
       const d = edition.deals[0];
       candidates.push({
-        kicker: d.offerTag || "优惠",
+        kicker: d.offerTag || "DEAL",
         cls: "is-deal",
         title: `${d.title} · ${d.locationName || "Downtown"}`,
       });
     }
     edition.events.slice(0, 3).forEach((item) => {
       candidates.push({
-        kicker: "大活动",
+        kicker: "EVENT",
         cls: "is-event",
         title: `${item.title} · ${item.locationName || ""}`,
       });
@@ -242,7 +242,7 @@
   }
 
   renderWidget().catch((err) => {
-    document.getElementById("widget-verdict").textContent = "加载失败";
+    document.getElementById("widget-verdict").textContent = "Load failed";
     document.getElementById("widget-body").textContent = err.message;
   });
 })();

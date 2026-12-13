@@ -359,17 +359,17 @@ def compute_verdict(
     if major_impacts:
         top = major_impacts[0]
         tone = "alert"
-        headline = "出门要先看影响"
-        default_highlight = f"最要紧：{top['title']}（{top['time']}）"
+        headline = "Check Travel Impacts First"
+        default_highlight = f"Top impact: {top['title']} ({top['time']})"
     elif impacts:
         top = impacts[0]
         tone = "caution"
-        headline = "Downtown 有临时调整"
-        default_highlight = f"最要紧：{top['title']}（{top['time']}）"
+        headline = "Minor Downtown Adjustments"
+        default_highlight = f"Top impact: {top['title']} ({top['time']})"
     else:
         tone = "calm"
-        headline = "本周末 Downtown 出行顺畅"
-        default_highlight = "未查到 Downtown 临时封路或 TTC 短期停运改道。"
+        headline = "Clear Sailing Downtown"
+        default_highlight = "No temporary Downtown road closures or short-term TTC disruptions reported."
 
     verdict = {
         "tone": tone,
@@ -476,7 +476,7 @@ def filter_and_prepare_edition(
         "shortDateLabel": str(payload.get("shortDateLabel", "")),
         "updatedAt": str(payload.get("updatedAt") or dt.datetime.now(TORONTO_TZ).isoformat(timespec="seconds")),
         "refreshStatus": str(payload.get("refreshStatus") or "ready"),
-        "refreshSchedule": "每周五 16:00（America/Toronto）自动更新",
+        "refreshSchedule": "Refreshed Fridays 4:00 PM (America/Toronto)",
         "refreshWebhookUrl": str(payload.get("refreshWebhookUrl") or ""),
         "verdict": compute_verdict(impacts, events, deals, payload.get("verdict")),
         "impacts": impacts,

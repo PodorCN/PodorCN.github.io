@@ -1,10 +1,10 @@
-/* 多伦多周末活动 — OSM 双模地图（带白边路网与静态 SVG 兜底）、宽版 3 列行列表、三层过滤与防御式刷新 */
+/* Toronto Weekend — Styled OSM + Static SVG Dual Map, 3-Column Broadsheet, 3-Layer Filtering & Defensive Refresh */
 (function () {
   "use strict";
 
   const DATA_URL = "data/weekend.json";
 
-  // Downtown Toronto 投影范围（Bloor 以南至湖边、Bathurst 至 Don River）
+  // Downtown Toronto bounding box (Bloor south to Lake Ontario, Bathurst east to Don River)
   const MAP_BOUNDS = {
     minLat: 43.6315,
     maxLat: 43.6715,
@@ -18,7 +18,7 @@
     mapMode: "leaflet", // "leaflet" | "static"
     leafletMap: null,
     leafletBounds: null,
-    leafletFeatures: new Map(), // id -> { marker, lines, casings, baseStyle, bounds, item }
+    leafletFeatures: new Map(), // id -> { marker, baseLatLng, lines, casings, baseStyle, bounds, item }
     staticFeatures: new Map(),  // id -> { pinGroup, lines, casings, baseWidth, item }
     staticTooltipEl: null,
     tileErrorCount: 0,
@@ -44,29 +44,30 @@
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return iso;
     try {
-      const parts = new Intl.DateTimeFormat("zh-CN", {
+      const formatted = new Intl.DateTimeFormat("en-US", {
         timeZone: "America/Toronto",
-        month: "2-digit",
-        day: "2-digit",
+        month: "short",
+        day: "numeric",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false,
-      }).formatToParts(d);
-      const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-      return `更新于 ${map.month}-${map.day} ${map.hour}:${map.minute} ET`;
+      }).format(d);
+      return `Updated ${formatted} ET`;
     } catch (_) {
-      return `更新于 ${iso.slice(0, 16).replace("T", " ")}`;
+      return `Updated ${iso.slice(0, 16).replace("T", " ")} ET`;
     }
   }
 
   function nowClockET() {
     try {
-      return new Intl.DateTimeFormat("zh-CN", {
-        timeZone: "America/Toronto",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(new Date());
+      return (
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/Toronto",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(new Date()) + " ET"
+      );
     } catch (_) {
       return new Date().toTimeString().slice(0, 5);
     }
@@ -98,19 +99,20 @@
     const headlineEl = document.getElementById("verdict-headline");
     const highlightEl = document.getElementById("verdict-highlight");
 
-    dateEl.textContent = edition.dateLabel || edition.shortDateLabel || "本周末";
+    dateEl.textContent = edition.dateLabel || edition.shortDateLabel || "This Weekend";
 
     const verdict = edition.verdict || {};
     verdictBand.classList.remove("tone-alert", "tone-caution", "tone-calm");
     verdictBand.classList.add(`tone-${verdict.tone || "calm"}`);
-    headlineEl.textContent = verdict.headline || "本周末多伦多简报";
+    headlineEl.textContent = verdict.headline || "Toronto Weekend Brief";
 
     highlightEl.textContent = "";
     const rawHighlight = String(verdict.highlight || "").trim();
     if (rawHighlight) {
-      if (rawHighlight.startsWith("最要紧：")) {
-        highlightEl.appendChild(el("span", "highlight-kicker", "最要紧"));
-        highlightEl.appendChild(document.createTextNode(rawHighlight.slice(4)));
+      const match = /^(?:Top impact:|最要紧：)\s*(.+)$/i.exec(rawHighlight);
+      if (match) {
+        highlightEl.appendChild(el("span", "highlight-kicker", "TOP IMPACT"));
+        highlightEl.appendChild(document.createTextNode(match[1]));
       } else {
         highlightEl.textContent = rawHighlight;
       }
@@ -127,14 +129,14 @@
   function buildImpactKicker(item) {
     if (item.category === "ttc") {
       return {
-        label: item.isEarlyClosure ? "TTC 提前收车" : "TTC 改道",
+        label: item.isEarlyClosure ? "TTC EARLY CLOSURE" : "TTC DIVERSION",
         cls: "is-ttc",
       };
     }
     if (String(item.severity || "").toLowerCase() === "major") {
-      return { label: "重要封路", cls: "is-major" };
+      return { label: "MAJOR CLOSURE", cls: "is-major" };
     }
-    return { label: "一般封路", cls: "is-moderate" };
+    return { label: "LANE CLOSURE", cls: "is-moderate" };
   }
 
   function makeCrosshairSvg() {
@@ -164,7 +166,7 @@
     // Col 1: Map pin index OR bold amber deal callout
     const colIndex = el("div", "row-col-index");
     if (kind === "deal") {
-      colIndex.appendChild(el("span", "deal-offer-callout", item.offerTag || "周末优惠"));
+      colIndex.appendChild(el("span", "deal-offer-callout", item.offerTag || "WEEKEND DEAL"));
     } else if (item.mapNumber !== null && item.mapNumber !== undefined) {
       colIndex.appendChild(
         el("span", `row-badge ${kind === "event" ? "is-event" : "is-impact"}`, String(item.mapNumber))
@@ -174,7 +176,7 @@
     }
     li.appendChild(colIndex);
 
-    // Col 2: Typographic kicker + serif title + concise detail
+    // Col 2: Typographic kicker + serif title + concise summary
     const colMain = el("div", "row-col-main");
     const titleLine = el("div", "row-title-line");
 
@@ -182,7 +184,7 @@
       const k = buildImpactKicker(item);
       titleLine.appendChild(el("span", `row-kicker ${k.cls}`, k.label));
     } else if (kind === "event") {
-      titleLine.appendChild(el("span", "row-kicker is-event", item.day || "本周末"));
+      titleLine.appendChild(el("span", "row-kicker is-event", String(item.day || "WEEKEND").toUpperCase()));
     }
 
     titleLine.appendChild(el("h3", "row-title", item.title));
@@ -208,7 +210,7 @@
     if (linkHref || item.sourceName || hasLocate) {
       const actions = el("div", "telemetry-actions");
       if (linkHref) {
-        const a = el("a", "source-link", item.sourceName || "查看官方来源");
+        const a = el("a", "source-link", item.sourceName || "Official source");
         a.href = linkHref;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
@@ -221,7 +223,7 @@
         const btn = el("button", "locate-btn");
         btn.type = "button";
         btn.appendChild(makeCrosshairSvg());
-        btn.appendChild(document.createTextNode("地图定位"));
+        btn.appendChild(document.createTextNode("Locate"));
         btn.addEventListener("click", (ev) => {
           ev.stopPropagation();
           selectItem(item.id, "list");
@@ -243,7 +245,11 @@
     impactsList.textContent = "";
     if (edition.impacts.length === 0) {
       impactsList.appendChild(
-        el("li", "empty-row", "本周末 Downtown 暂未查到临时封路或 TTC 短期停运、改道、提前收车安排。")
+        el(
+          "li",
+          "empty-row",
+          "No temporary Downtown road closures or short-term TTC diversions or early closures reported this weekend."
+        )
       );
     } else {
       edition.impacts.forEach((item) => impactsList.appendChild(buildListRow(item, "impact")));
@@ -252,7 +258,7 @@
     eventsList.textContent = "";
     if (edition.events.length === 0) {
       eventsList.appendChild(
-        el("li", "empty-row", "本周末暂未查到需人流或封路管制的全市级大型活动。")
+        el("li", "empty-row", "No major citywide events requiring road closures or crowd control reported this weekend.")
       );
     } else {
       edition.events.forEach((item) => eventsList.appendChild(buildListRow(item, "event")));
@@ -261,7 +267,7 @@
     dealsList.textContent = "";
     if (edition.deals.length === 0) {
       dealsList.appendChild(
-        el("li", "empty-row", "本周末暂未核实到 Downtown 门店的限时周末优惠或买赠活动。")
+        el("li", "empty-row", "No verified Downtown weekend deals or store promotions found for this weekend.")
       );
     } else {
       edition.deals.forEach((item) => dealsList.appendChild(buildListRow(item, "deal")));
@@ -415,6 +421,49 @@
     }
   }
 
+  function declutterPointList(entries, minDistPx = 34) {
+    const clusters = [];
+    const visited = new Set();
+    entries.forEach((seed) => {
+      if (visited.has(seed.id)) return;
+      const cluster = [seed];
+      visited.add(seed.id);
+      let changed = true;
+      while (changed) {
+        changed = false;
+        entries.forEach((cand) => {
+          if (visited.has(cand.id)) return;
+          const close = cluster.some((m) => Math.hypot(cand.x - m.x, cand.y - m.y) < minDistPx);
+          if (close) {
+            cluster.push(cand);
+            visited.add(cand.id);
+            changed = true;
+          }
+        });
+      }
+      clusters.push(cluster);
+    });
+
+    const out = new Map();
+    clusters.forEach((cluster) => {
+      if (cluster.length === 1) {
+        out.set(cluster[0].id, [cluster[0].x, cluster[0].y]);
+        return;
+      }
+      const cx = cluster.reduce((s, p) => s + p.x, 0) / cluster.length;
+      const cy = cluster.reduce((s, p) => s + p.y, 0) / cluster.length;
+      const r =
+        cluster.length === 2
+          ? minDistPx * 0.58
+          : minDistPx / (2 * Math.sin(Math.PI / cluster.length));
+      cluster.forEach((p, idx) => {
+        const angle = (2 * Math.PI * idx) / cluster.length - Math.PI / 2;
+        out.set(p.id, [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r]);
+      });
+    });
+    return out;
+  }
+
   function renderStaticDowntownMap(edition, reasonText) {
     clearTileFallbackTimer();
     const container = document.getElementById("downtown-map");
@@ -429,7 +478,7 @@
 
     const modeNote = document.getElementById("map-mode-note");
     modeNote.hidden = false;
-    modeNote.textContent = reasonText || "静态 Downtown 地图";
+    modeNote.textContent = reasonText || "Static Downtown map";
 
     const W = 1160;
     const H = 440;
@@ -439,13 +488,11 @@
       preserveAspectRatio: "xMidYMid slice",
       class: "static-map-svg",
       role: "img",
-      "aria-label": "Downtown 多伦多静态地图",
+      "aria-label": "Static Downtown Toronto map",
     });
 
-    // Paper ground
     svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#E8EEE6" }));
 
-    // Lake Ontario shoreline + Toronto Harbour + Islands silhouette hint
     const shorePts = [
       [43.6378, -79.4165],
       [43.6365, -79.4010],
@@ -458,7 +505,6 @@
       .join(" ");
     svg.appendChild(svgEl("polygon", { points: `0,${H} ${shorePts} ${W},${H}`, fill: "#D3E2EB" }));
 
-    // Harbour islands hint at very bottom edge
     const islandPts = [
       [43.6315, -79.3940],
       [43.6334, -79.3860],
@@ -469,7 +515,6 @@
       .join(" ");
     svg.appendChild(svgEl("polygon", { points: islandPts, fill: "#DFEAE0", opacity: 0.78 }));
 
-    // Don River east boundary
     const donPts = [
       [43.6715, -79.3578],
       [43.6610, -79.3562],
@@ -488,7 +533,6 @@
       })
     );
 
-    // Subtle urban block grid lines (east-west & north-south)
     const arterials = [
       { name: "Bloor St", pts: [[43.6656, -79.4165], [43.6712, -79.3630]], major: true, labelAt: [43.6669, -79.406] },
       { name: "Harbord / Wellesley", pts: [[43.6606, -79.4165], [43.6664, -79.3620]], major: false },
@@ -532,7 +576,6 @@
       }
     });
 
-    // Subtle neighborhood labels
     const hoods = [
       ["CHINATOWN", 43.6535, -79.3975],
       ["QUEEN WEST", 43.6485, -79.4060],
@@ -555,7 +598,6 @@
       svg.appendChild(t);
     });
 
-    // Union Station landmark
     const [ux, uy] = projectToSvg(43.6452, -79.3806, W, H);
     svg.appendChild(
       svgEl("rect", {
@@ -581,7 +623,6 @@
     uTxt.textContent = "UNION";
     svg.appendChild(uTxt);
 
-    // Draw casings, colored routes, then decluttered pins on top
     const casingLayer = svgEl("g");
     const lineLayer = svgEl("g");
     const pinLayer = svgEl("g");
@@ -700,49 +741,6 @@
     container.appendChild(wrap);
   }
 
-  function declutterPointList(entries, minDistPx = 34) {
-    const clusters = [];
-    const visited = new Set();
-    entries.forEach((seed) => {
-      if (visited.has(seed.id)) return;
-      const cluster = [seed];
-      visited.add(seed.id);
-      let changed = true;
-      while (changed) {
-        changed = false;
-        entries.forEach((cand) => {
-          if (visited.has(cand.id)) return;
-          const close = cluster.some((m) => Math.hypot(cand.x - m.x, cand.y - m.y) < minDistPx);
-          if (close) {
-            cluster.push(cand);
-            visited.add(cand.id);
-            changed = true;
-          }
-        });
-      }
-      clusters.push(cluster);
-    });
-
-    const out = new Map();
-    clusters.forEach((cluster) => {
-      if (cluster.length === 1) {
-        out.set(cluster[0].id, [cluster[0].x, cluster[0].y]);
-        return;
-      }
-      const cx = cluster.reduce((s, p) => s + p.x, 0) / cluster.length;
-      const cy = cluster.reduce((s, p) => s + p.y, 0) / cluster.length;
-      const r =
-        cluster.length === 2
-          ? minDistPx * 0.58
-          : minDistPx / (2 * Math.sin(Math.PI / cluster.length));
-      cluster.forEach((p, idx) => {
-        const angle = (2 * Math.PI * idx) / cluster.length - Math.PI / 2;
-        out.set(p.id, [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r]);
-      });
-    });
-    return out;
-  }
-
   function declutterLeafletMarkers(map) {
     if (!map || state.mapMode !== "leaflet") return;
     const rawPts = [];
@@ -765,7 +763,7 @@
     const forceStatic = params.get("staticMap") === "1";
 
     if (forceStatic || window.__leafletCssFailed || window.__leafletJsFailed || typeof L === "undefined") {
-      renderStaticDowntownMap(edition, forceStatic ? "静态 Downtown 地图" : "底图脚本未加载 · 静态 Downtown 地图");
+      renderStaticDowntownMap(edition, forceStatic ? "Static Downtown map" : "Map script unavailable · static Downtown map");
       return;
     }
 
@@ -804,15 +802,14 @@
     tileLayer.on("tileerror", () => {
       state.tileErrorCount += 1;
       if (state.tileErrorCount >= 4 && state.mapMode === "leaflet") {
-        renderStaticDowntownMap(edition, "底图加载失败 · 已切换为静态 Downtown 地图");
+        renderStaticDowntownMap(edition, "Tiles failed · static Downtown map");
       }
     });
     tileLayer.addTo(map);
 
-    // If OSM tiles fail silently or stall completely for 5s, swap gracefully to Static SVG Map
     state.tileFallbackTimer = setTimeout(() => {
       if (state.mapMode === "leaflet" && state.loadedTileCount === 0) {
-        renderStaticDowntownMap(edition, "底图响应超时 · 已切换为静态 Downtown 地图");
+        renderStaticDowntownMap(edition, "Tile timeout · static Downtown map");
       }
     }, 5000);
 
@@ -896,7 +893,7 @@
     if (isManualRefresh) {
       btn.disabled = true;
       btn.classList.add("is-loading");
-      if (btnLabel) btnLabel.textContent = "更新中…";
+      if (btnLabel) btnLabel.textContent = "Refreshing…";
       status.textContent = "";
     }
 
@@ -918,22 +915,21 @@
       renderMap(prepared);
 
       if (isManualRefresh) {
-        status.textContent = `已刷新 · ${nowClockET()}`;
+        status.textContent = `Updated · ${nowClockET()}`;
       }
     } catch (err) {
       if (state.edition && isManualRefresh) {
-        // Keep current edition intact on transient manual refresh error
-        status.textContent = `刷新失败（${err.message}）`;
+        status.textContent = `Refresh failed (${err.message})`;
       } else {
-        document.getElementById("verdict-headline").textContent = "暂时无法加载本周末简报";
-        document.getElementById("verdict-highlight").textContent = `数据读取失败（${err.message}），请点击右上角「更新」重试。`;
-        if (isManualRefresh) status.textContent = "刷新失败";
+        document.getElementById("verdict-headline").textContent = "Unable to load weekend brief";
+        document.getElementById("verdict-highlight").textContent = `Failed to load data (${err.message}). Click Refresh to try again.`;
+        if (isManualRefresh) status.textContent = "Refresh failed";
       }
     } finally {
       if (isManualRefresh) {
         btn.disabled = false;
         btn.classList.remove("is-loading");
-        if (btnLabel) btnLabel.textContent = "更新";
+        if (btnLabel) btnLabel.textContent = "Refresh";
       }
     }
   }

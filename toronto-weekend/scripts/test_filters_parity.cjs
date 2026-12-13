@@ -164,7 +164,7 @@ assert.notDeepStrictEqual(
   "Same-venue events must be slightly staggered so both pins are clickable"
 );
 assert.strictEqual(prepared.verdict.tone, "alert");
-assert.strictEqual(prepared.verdict.headline, "出门要先看影响");
+assert.strictEqual(prepared.verdict.headline, "Check Travel Impacts First");
 assert.deepStrictEqual(prepared.verdict.counts, { events: 3, impacts: 4, deals: 1 });
 
 console.log("All JS filter parity tests passed!");

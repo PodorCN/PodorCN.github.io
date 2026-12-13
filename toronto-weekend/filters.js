@@ -344,17 +344,17 @@
   function computeVerdict(impacts, events, deals, explicitVerdict) {
     const major = impacts.filter((x) => String(x.severity || "").toLowerCase() === "major");
     let tone = "calm";
-    let headline = "本周末 Downtown 出行顺畅";
-    let highlight = "未查到 Downtown 临时封路或 TTC 短期停运改道。";
+    let headline = "Clear Sailing Downtown";
+    let highlight = "No temporary Downtown road closures or short-term TTC disruptions reported.";
 
     if (major.length > 0) {
       tone = "alert";
-      headline = "出门要先看影响";
-      highlight = `最要紧：${major[0].title}（${major[0].time}）`;
+      headline = "Check Travel Impacts First";
+      highlight = `Top impact: ${major[0].title} (${major[0].time})`;
     } else if (impacts.length > 0) {
       tone = "caution";
-      headline = "Downtown 有临时调整";
-      highlight = `最要紧：${impacts[0].title}（${impacts[0].time}）`;
+      headline = "Minor Downtown Adjustments";
+      highlight = `Top impact: ${impacts[0].title} (${impacts[0].time})`;
     }
 
     if (explicitVerdict && typeof explicitVerdict === "object") {
@@ -458,7 +458,7 @@
       shortDateLabel: payload.shortDateLabel || "",
       updatedAt: payload.updatedAt || "",
       refreshStatus: payload.refreshStatus || "ready",
-      refreshSchedule: payload.refreshSchedule || "每周五 16:00（America/Toronto）自动更新",
+      refreshSchedule: payload.refreshSchedule || "Refreshed Fridays 4:00 PM (America/Toronto)",
       refreshWebhookUrl: payload.refreshWebhookUrl || "",
       verdict: computeVerdict(sortedImpacts, events, deals, payload.verdict),
       impacts: sortedImpacts,
