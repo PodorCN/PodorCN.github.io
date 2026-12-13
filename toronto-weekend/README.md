@@ -1,46 +1,35 @@
-# Toronto Weekend 周末多伦多
+# Toronto Weekend
 
-这个 subpage 用来记录多伦多周末活动。数据放在 `data/events.md`，页面加载后会自动 parse 并渲染成不同板块。
+> Weekly English edition published every Friday at `4:00 PM (America/Toronto)` for Saturday & Sunday.
 
-## 怎么更新
+Answers three practical questions for the weekend:
+1. **What major events are happening across Toronto?** (Citywide)
+2. **Will Downtown travel be affected?** (Downtown-only, temporary road closures & TTC only—zero GO Transit, zero long-term construction)
+3. **What verified deals are running in Downtown Toronto?** (Merchant-verified weekend promotions)
 
-每天/每周末上传一个新的 `data/events.md` 覆盖旧文件即可。如果你想留档，也可以额外保存成 `data/2026-08-22.md` 之类的名字，但当前页面只读取 `data/events.md`（这是有意保持简单的约定）。
+## Files & Architecture
 
-## Markdown 数据格式
+- [`index.html`](index.html), [`styles.css`](styles.css), [`script.js`](script.js) — Elevated Sage-Paper broadsheet (`Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`), styled OpenStreetMap + static SVG dual map, pixel-space pin decluttering, and bidirectional pin/row linking.
+- [`widget.html`](widget.html) — Standalone large widget preview showing top travel impacts, 1 verified Downtown deal, and major events without title truncation.
+- [`filters.js`](filters.js) — Browser & Node filtering/sorting/pin-staggering module matching the Python store rules.
+- [`scripts/weekend_store.py`](scripts/weekend_store.py) — Implements `saveWeekend` and `getWeekend` validation, 3-layer GO/long-term filtering, and edition archiving.
+- [`data/weekend.json`](data/weekend.json) — Current active edition; [`data/editions/`](data/editions/) holds archived editions.
+- [`DATA_COLLECTION.md`](DATA_COLLECTION.md) — Weekly Friday research and verification protocol.
 
-```md
----
-title: Toronto Weekend
-dates: Saturday Aug 22 – Sunday Aug 23
-updated: 2026-08-22
-weather_saturday: "24°C / 17°C · Light drizzle, 63% chance of rain"
-weather_sunday: "20°C / 15°C · Light to moderate rain, 48% chance of rain"
----
-
-## 板块名称（例如 Music & Nightlife）
-
-### 活动名称
-- **Day:** Saturday / Sunday
-- **When:** 8:00 PM
-- **Where:** 地点
-- **Cost:** 免费 / $20
-- **Info:** 一两句介绍
-- **Tags:** 标签1, 标签2
-- **Link:** [网站名称](https://example.com)
-```
-
-- `##` 是板块，`###` 是具体活动。
-- `Day` 可选，用来做 Saturday/Sunday 过滤。
-- 字段顺序随意，`When` / `Where` / `Cost` / `Info` / `Link` / `Tags` 都会被识别。
-- `weather_saturday` / `weather_sunday` 会显示在页面顶部，请用英文描述天气。
-- 也可以不用字段，直接在活动下面写普通段落/列表，页面会合并成描述。
-
-## 本地预览
-
-在项目根目录运行：
+## Common Commands
 
 ```bash
-python3 -m http.server 8000
-```
+# Save a newly researched English edition (enforces GO + long-term filters & sorting)
+python3 toronto-weekend/scripts/weekend_store.py save --input /path/to/edition.json
 
-然后打开 `http://localhost:8000/toronto-weekend/`。
+# Read sanitized current edition
+python3 toronto-weekend/scripts/weekend_store.py get
+
+# Run unit & JS parity tests
+python3 -m unittest discover -s toronto-weekend/scripts -p "test_*.py" -v
+node toronto-weekend/scripts/test_filters_parity.cjs
+
+# Local preview (from repo root)
+python3 -m http.server 8000
+# Visit /toronto-weekend/ (append ?staticMap=1 to test static SVG fallback) or /toronto-weekend/widget.html
+```

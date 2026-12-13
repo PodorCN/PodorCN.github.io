@@ -1,9 +1,9 @@
 # Data Collection Guide
 
-完整的数据收集说明和 data format 见：
+Full research rules, 3-layer filtering criteria, and save commands are documented in:
 
 → [`../DATA_COLLECTION.md`](../DATA_COLLECTION.md)
 
-本文件夹目前只放收集模板：
+Template:
 
-- `events.template.md` — 可直接复制的 events.md 模板
+- [`weekend.template.json`](weekend.template.json) — English JSON schema template for `python3 toronto-weekend/scripts/weekend_store.py save`

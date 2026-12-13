@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "slug": "duo-lun-duo-zhou-mo-huo-dong",
+  "id": "2026-12-12",
+  "weekendStart": "2026-12-12",
+  "weekendEnd": "2026-12-13",
+  "dateLabel": "Sat, Dec 12 – Sun, Dec 13, 2026",
+  "shortDateLabel": "Dec 12–13 · Sat–Sun",
+  "updatedAt": "2026-12-13T16:55:00-05:00",
+  "refreshStatus": "ready",
+  "refreshSchedule": "Refreshed Fridays 4:00 PM (America/Toronto)",
+  "refreshWebhookUrl": "",
+  "verdict": {
+    "tone": "alert",
+    "headline": "Check Travel Impacts First",
+    "highlight": "Top impact: Front St E Westbound Closure (Sat 12:00–22:00; Sun 12:00–21:00)",
+    "counts": {
+      "events": 5,
+      "impacts": 5,
+      "deals": 5
+    }
+  },
+  "impacts": [
+    {
+      "id": "impact-front-st-e-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Front St E Westbound Closure",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Front St E (Cherry St to Trinity St)",
+      "startPoint": "Cherry St",
+      "endPoint": "Trinity St",
+      "dateRangeStart": "2026-12-12",
+      "dateRangeEnd": "2026-12-13",
+      "summary": "Westbound lanes closed for Distillery Winter Village crowd control; eastbound traffic remains open one-way.",
+      "sourceName": "City of Toronto / Ontario Post",
+      "sourceUrl": "https://ontariopost.ca/article/toronto-highway-and-road-closures-for-saturday-december-12-2026",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [
+          [
+            [
+              43.65242,
+              -79.35634
+            ],
+            [
+              43.65178,
+              -79.35968
+            ]
+          ]
+        ],
+        "pin": [
+          43.6521,
+          -79.35801
+        ]
+      }
+    },
+    {
+      "id": "impact-mill-trinity-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Mill St & Trinity St Full Closures",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Mill St (Parliament St to Cherry St) & Trinity St (Front St E to Mill St)",
+      "startPoint": "Parliament St / Front St E",
+      "endPoint": "Cherry St / Mill St",
+      "dateRangeStart": "2026-12-12",
+      "dateRangeEnd": "2026-12-13",
+      "summary": "Full street closures around the Distillery main entrances with very limited parking; take TTC 504A or 121 bus instead.",
+      "sourceName": "City of Toronto / Ontario Post",
+      "sourceUrl": "https://ontariopost.ca/article/toronto-highway-and-road-closures-for-sunday-december-13-2026",
+      "mapGeometry": {
+        "type": "multi_polyline",
+        "segments": [
+          [
+            [
+              43.64972,
+              -79.36275
+            ],
+            [
+              43.65032,
+              -79.35948
+            ],
+            [
+              43.65093,
+              -79.3558
+            ]
+          ],
+          [
+            [
+              43.65178,
+              -79.35968
+            ],
+            [
+              43.65032,
+              -79.35948
+            ]
+          ]
+        ],
+        "pin": [
+          43.65105,
+          -79.35958
+        ]
+      }
+    },
+    {
+      "id": "impact-yonge-union-lane",
+      "category": "road_closure",
+      "severity": "moderate",
+      "subType": "lane_closure",
+      "title": "Yonge St Overnight Lane & Sidewalk Closure",
+      "day": "Sun Only",
+      "time": "Sun Dec 13 – Mon Dec 14 (24h)",
+      "locationName": "Yonge St (Front St to Lake Shore Blvd W)",
+      "startPoint": "Front St",
+      "endPoint": "Lake Shore Blvd W",
+      "dateRangeStart": "2026-12-13",
+      "dateRangeEnd": "2026-12-14",
+      "summary": "Single lane and one sidewalk closed beside Union Station for investigative utility work; one lane each way stays open.",
+      "sourceName": "Metrolinx Official Notice",
+      "sourceUrl": "https://www.metrolinx.com/en/projects-and-programs/union-station/notices/overnight-yonge-street-lane-closure-december-13-14-2026",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [
+          [
+            [
+              43.64675,
+              -79.37692
+            ],
+            [
+              43.64545,
+              -79.37632
+            ],
+            [
+              43.64385,
+              -79.37565
+            ]
+          ]
+        ],
+        "pin": [
+          43.6453,
+          -79.37629
+        ]
+      }
+    },
+    {
+      "id": "impact-university-ave-night",
+      "category": "road_closure",
+      "severity": "moderate",
+      "subType": "lane_closure",
+      "title": "University Ave Overnight Lane Restriction",
+      "day": "Sat & Sun",
+      "time": "Dec 9–15, nightly 21:00–05:00",
+      "locationName": "University Ave (Queen St W to Armoury St)",
+      "startPoint": "Queen St W",
+      "endPoint": "Armoury St",
+      "dateRangeStart": "2026-12-09",
+      "dateRangeEnd": "2026-12-15",
+      "summary": "Overnight lane narrowing west of City Hall; daytime traffic unaffected—follow posted signage near Osgoode at night.",
+      "sourceName": "416 Traffic / City of Toronto",
+      "sourceUrl": "https://www.416traffic.ca/toronto/2026-12-12",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [
+          [
+            [
+              43.6507,
+              -79.38672
+            ],
+            [
+              43.65225,
+              -79.38735
+            ]
+          ]
+        ],
+        "pin": [
+          43.65148,
+          -79.38703
+        ]
+      }
+    },
+    {
+      "id": "impact-ttc-510-spadina",
+      "category": "ttc",
+      "severity": "moderate",
+      "subType": "ttc_surface_diversion",
+      "isEarlyClosure": false,
+      "title": "TTC 510/310 Spadina Overnight Streetcar Diversion",
+      "day": "Sun Only",
+      "time": "Dec 13–15, nightly 23:00–04:00",
+      "locationName": "Spadina Ave (Front St W to Spadina Stn) via College St to Bathurst Stn",
+      "startPoint": "Front St W",
+      "endPoint": "Spadina Stn / Bathurst Stn",
+      "dateRangeStart": "2026-12-13",
+      "dateRangeEnd": "2026-12-15",
+      "summary": "Starting Sunday 11:00 PM, 510/310 streetcars divert via College St to Bathurst Station for track work; replacement buses serve Front St W to Spadina Station.",
+      "sourceName": "TTC Official Advisory",
+      "sourceUrl": "https://www.ttc.ca/news/2026/December/Upcoming-subway-closures-and-service-adjustments",
+      "mapGeometry": {
+        "type": "multi_polyline",
+        "segments": [
+          [
+            [
+              43.64308,
+              -79.39495
+            ],
+            [
+              43.64545,
+              -79.39585
+            ],
+            [
+              43.64875,
+              -79.39638
+            ],
+            [
+              43.65315,
+              -79.39822
+            ],
+            [
+              43.65792,
+              -79.40005
+            ],
+            [
+              43.66723,
+              -79.4038
+            ]
+          ],
+          [
+            [
+              43.65792,
+              -79.40005
+            ],
+            [
+              43.65625,
+              -79.40775
+            ],
+            [
+              43.666,
+              -79.41125
+            ]
+          ]
+        ],
+        "pin": [
+          43.65792,
+          -79.40005
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event-distillery-winter-village",
+      "category": "event",
+      "title": "The Distillery Winter Village",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–22:00; Sun 10:00–21:00 (ticketed after 16:00)",
+      "locationName": "Distillery Historic District (55 Mill St)",
+      "summary": "Toronto's flagship outdoor holiday market featuring the signature tree, vendor cabins, and live music; causes afternoon/evening road closures nearby.",
+      "sourceName": "Distillery Winter Village",
+      "sourceUrl": "https://thedistillerywintervillage.com/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.65005,
+          -79.3584
+        ]
+      }
+    },
+    {
+      "id": "event-holiday-fair-square",
+      "category": "event",
+      "title": "Holiday Fair in the Square",
+      "day": "Sat & Sun",
+      "time": "Sat & Sun 12:00–22:00",
+      "locationName": "Sankofa Square (1 Dundas St E)",
+      "summary": "Opening weekend of the free outdoor holiday festival at Yonge & Dundas with a carousel, curling rink, fireside lounge, and artisan market.",
+      "sourceName": "Holiday Fair in the Square",
+      "sourceUrl": "https://fairinthesquare.ca/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6561,
+          -79.3802
+        ]
+      }
+    },
+    {
+      "id": "event-cavalcade-of-lights",
+      "category": "event",
+      "title": "Cavalcade of Lights",
+      "day": "Sat & Sun",
+      "time": "Nightly 18:00–23:00; Sat ~16:00 final menorah lighting",
+      "locationName": "Nathan Phillips Square (100 Queen St W)",
+      "summary": "Official City of Toronto holiday showcase with the giant Christmas tree and interactive light installations; skating rink is temporarily closed for mechanical repairs.",
+      "sourceName": "City of Toronto",
+      "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6525,
+          -79.3835
+        ]
+      }
+    },
+    {
+      "id": "event-harbourfrost",
+      "category": "event",
+      "title": "HarbourFrost",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–21:00 (fire shows 19:30 & 20:30); Sun 12:00–18:00",
+      "locationName": "Harbourfront Centre (235 Queens Quay W)",
+      "summary": "Free waterfront winter festival with Frostbite Lane market, Redpath Express train, roaming circus artists, and Saturday evening fire shows.",
+      "sourceName": "Harbourfront Centre",
+      "sourceUrl": "https://harbourfrontcentre.com/series/harbourfrost/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6387,
+          -79.3818
+        ]
+      }
+    },
+    {
+      "id": "event-bentway-winter-opening",
+      "category": "event",
+      "title": "Winter Skating at The Bentway — Opening Weekend",
+      "day": "Sat & Sun",
+      "time": "Sat & Sun 12:00–21:00 (Sat 16:30 artist tour & live DJ)",
+      "locationName": "The Bentway Skate Trail (250 Fort York Blvd)",
+      "summary": "Season opening weekend for the free 220m figure-eight skate trail under the Gardiner Expressway, unveiling the Àdìrẹ on Ice light installation.",
+      "sourceName": "The Bentway",
+      "sourceUrl": "https://thebentway.ca/program/winter-at-the-bentway-2026-27/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6389,
+          -79.4036
+        ]
+      }
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-bbw-body-care-day",
+      "category": "deal",
+      "offerTag": "BUY 2 GET 4",
+      "title": "Bath & Body Works — Annual Body Care Day",
+      "day": "Sat & Sun",
+      "time": "Dec 12–13 (ends Dec 14, 5:59 AM ET)",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Buy 2, get 4 free on all regular-priced body care when adding 6 eligible items; excludes gift sets, limit 24.",
+      "sourceName": "Bath & Body Works Canada",
+      "sourceUrl": "https://www.bathandbodyworks.ca/en/c/body-care-day"
+    },
+    {
+      "id": "deal-laline-eaton-popup",
+      "category": "deal",
+      "offerTag": "FREE TOTE",
+      "title": "Laline — Holiday Pop-Up & In-Store Event",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (in-store 14:00–18:00)",
+      "locationName": "CF Toronto Eaton Centre (outside Nike & Laline, 220 Yonge St)",
+      "summary": "Free tote bags from 10:00 AM while supplies last, plus complimentary festive drink tastings and Plinko prizes; in-store gift with $55+ purchase from 2–6 PM.",
+      "sourceName": "Laline Canada",
+      "sourceUrl": "https://laline.ca/pages/events"
+    },
+    {
+      "id": "deal-lindt-lindor-55-off",
+      "category": "deal",
+      "offerTag": "55% OFF",
+      "title": "Lindt Chocolate — LINDOR Pick & Mix",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–22:00; Sun 10:00–19:00",
+      "locationName": "Lindt Chocolate · CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Save 55% on regular-priced LINDOR Pick & Mix truffles in-store while supplies last; excludes gift boxes, gift cards, and drinks.",
+      "sourceName": "CF Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/lindt---save-55-on-lindor-pick--mix-c81c5"
+    },
+    {
+      "id": "deal-dolce-vita-drink",
+      "category": "deal",
+      "offerTag": "FREE DRINK",
+      "title": "Dolce Vita — Holiday Shopping Event",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–16:00; Sun 11:00–15:00",
+      "locationName": "Dolce Vita · CF Toronto Eaton Centre L2 (220 Yonge St)",
+      "summary": "Complimentary holiday beverage while browsing the seasonal collection in-store; available while quantities last.",
+      "sourceName": "CF Eaton Centre Events",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/news-events/e/dolce-vita-holiday-shopping-event"
+    },
+    {
+      "id": "deal-softmoc-engraving",
+      "category": "deal",
+      "offerTag": "FREE ENGRAVE",
+      "title": "SoftMoc — Holiday Pop-Up",
+      "day": "Sun Only",
+      "time": "Sun Dec 13, 12:00–17:00",
+      "locationName": "CF Toronto Eaton Centre Pop-Up (220 Yonge St)",
+      "summary": "Complimentary custom engraving with any in-store SoftMoc slipper purchase on Sunday afternoon.",
+      "sourceName": "CF Eaton Centre Events",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/news-events/e/softmoc-holiday-pop-up"
+    }
+  ]
+}
