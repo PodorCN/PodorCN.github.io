@@ -388,24 +388,41 @@ a {
   position: relative;
   width: 100%;
   height: 460px;
-  background: #e3ebe1;
+  background: #eff2ee;
   border: 1px solid var(--rule-strong);
   overflow: hidden;
 }
 
-/* Harmonize OpenStreetMap tiles to match sage-paper palette while keeping overlays vivid */
-.leaflet-container {
+/* Harmonize MapLibre GL controls & popups with OpenFreeMap Positron + sage-paper palette */
+.maplibregl-map {
   font-family: var(--font-sans);
-  background: #e3ebe1;
+  background: #eff2ee;
 }
 
-.leaflet-tile-pane {
-  filter: grayscale(42%) saturate(72%) sepia(10%) hue-rotate(42deg) brightness(1.04) contrast(0.93);
+.maplibregl-ctrl-group {
+  border-radius: 2px;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 2px 6px rgba(22, 32, 27, 0.12);
+  background: var(--paper-bright);
+}
+
+.maplibregl-ctrl-group button {
+  color: var(--ink);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(244, 247, 242, 0.88);
+  color: var(--ink-muted);
+  font-size: 10.5px;
 }
 
 .map-pin-icon {
+  appearance: none;
   background: transparent;
   border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
 }
 
 .map-pin-badge {
@@ -442,22 +459,31 @@ a {
   box-shadow: 0 0 0 5px rgba(26, 109, 168, 0.3), 0 3px 8px rgba(22, 32, 27, 0.45);
 }
 
-.leaflet-popup-content-wrapper {
+.maplibregl-popup-content {
   border-radius: 2px;
   box-shadow: 0 4px 14px rgba(22, 32, 27, 0.16);
   border: 1px solid var(--rule-strong);
   background: var(--paper-bright);
-}
-
-.leaflet-popup-content {
-  margin: 10px 13px;
+  padding: 10px 13px;
   font-size: 13px;
   line-height: 1.48;
   color: var(--ink);
 }
 
-.leaflet-popup-tip {
-  background: var(--paper-bright);
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--paper-bright);
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--paper-bright);
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--paper-bright);
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--paper-bright);
 }
 
 .map-popup-title {

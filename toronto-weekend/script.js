@@ -1,8 +1,9 @@
-/* Toronto Weekend — Styled OSM + Static SVG Dual Map, 3-Column Broadsheet, 3-Layer Filtering & Defensive Refresh */
+/* Toronto Weekend — MapLibre GL (OpenFreeMap Positron) + Static SVG Fallback, 3-Column Broadsheet & 3-Layer Filtering */
 (function () {
   "use strict";
 
   const DATA_URL = "data/weekend.json";
+  const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/positron";
 
   // Downtown Toronto bounding box (Bloor south to Lake Ontario, Bathurst east to Don River)
   const MAP_BOUNDS = {
@@ -15,16 +16,34 @@
   const state = {
     edition: null,
     selectedId: null,
-    mapMode: "leaflet", // "leaflet" | "static"
-    leafletMap: null,
-    leafletBounds: null,
-    leafletFeatures: new Map(), // id -> { marker, baseLatLng, lines, casings, baseStyle, bounds, item }
-    staticFeatures: new Map(),  // id -> { pinGroup, lines, casings, baseWidth, item }
+    mapMode: "maplibre", // "maplibre" | "static"
+    map: null,
+    mapBounds: null,
+    mapPopup: null,
+    mapFeatures: new Map(), // id -> { marker, markerEl, baseLngLat, bounds, item }
+    routesGeoJson: null,
+    mapLoaded: false,
+    mapErrorCount: 0,
+    staticFeatures: new Map(), // id -> { pinGroup, lines, casings, baseWidth, item }
     staticTooltipEl: null,
-    tileErrorCount: 0,
-    loadedTileCount: 0,
     tileFallbackTimer: null,
   };
+
+  function toLngLat(pair) {
+    return [pair[1], pair[0]];
+  }
+
+  function supportsWebGL() {
+    try {
+      const canvas = document.createElement("canvas");
+      return Boolean(
+        window.WebGLRenderingContext &&
+          (canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+      );
+    } catch (_) {
+      return false;
+    }
+  }
 
   function el(tag, className, text) {
     const node = document.createElement(tag);
@@ -320,45 +339,46 @@
       row.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    if (state.mapMode === "leaflet" && state.leafletMap) {
-      state.leafletFeatures.forEach((entry, entryId) => {
+    if (state.mapMode === "maplibre" && state.map) {
+      if (state.routesGeoJson && state.map.getSource("impact-routes")) {
+        state.routesGeoJson.features.forEach((f) => {
+          f.properties.active = f.properties.itemId === id;
+        });
+        state.map.getSource("impact-routes").setData(state.routesGeoJson);
+      }
+
+      let activeEntry = null;
+      state.mapFeatures.forEach((entry, entryId) => {
         const active = entryId === id;
-        const badgeEl = entry.marker.getElement()?.querySelector(".map-pin-badge");
+        const badgeEl = entry.markerEl.querySelector(".map-pin-badge");
         if (badgeEl) badgeEl.classList.toggle("is-active", active);
-        entry.casings.forEach((casing) => {
-          casing.setStyle({
-            weight: active ? entry.baseStyle.weight + 7 : entry.baseStyle.weight + 4,
-            opacity: active ? 0.92 : 0.75,
-          });
-          if (active) casing.bringToFront();
-        });
-        entry.lines.forEach((line) => {
-          const base = entry.baseStyle;
-          line.setStyle({
-            weight: active ? base.weight + 3 : base.weight,
-            opacity: active ? 1 : base.opacity,
-          });
-          if (active) line.bringToFront();
-        });
-        if (active) {
-          entry.marker.setZIndexOffset(900);
-          entry.marker.openPopup();
-          if (source === "list") {
-            const mapEl = document.getElementById("map-section");
-            const rect = mapEl.getBoundingClientRect();
-            if (rect.top < 0 || rect.bottom > window.innerHeight) {
-              mapEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-            }
-            if (entry.bounds) {
-              state.leafletMap.fitBounds(entry.bounds.pad(0.45), { maxZoom: 16, animate: true });
-            } else {
-              state.leafletMap.setView(entry.marker.getLatLng(), 15, { animate: true });
-            }
-          }
-        } else {
-          entry.marker.setZIndexOffset(0);
-        }
+        entry.markerEl.style.zIndex = active ? "900" : "";
+        if (active) activeEntry = entry;
       });
+
+      if (activeEntry) {
+        if (state.mapPopup) {
+          const popupHtml =
+            `<div class="map-popup-title">${activeEntry.item.mapNumber}. ${escapeHtml(activeEntry.item.title)}</div>` +
+            `<div class="map-popup-meta">${escapeHtml(activeEntry.item.locationName || "")}</div>`;
+          state.mapPopup
+            .setLngLat(activeEntry.marker.getLngLat())
+            .setHTML(popupHtml)
+            .addTo(state.map);
+        }
+        if (source === "list") {
+          const mapEl = document.getElementById("map-section");
+          const rect = mapEl.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            mapEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          if (activeEntry.bounds && !activeEntry.bounds.isEmpty()) {
+            state.map.fitBounds(activeEntry.bounds, { padding: 72, maxZoom: 16, duration: 450 });
+          } else {
+            state.map.easeTo({ center: activeEntry.baseLngLat, zoom: 15, duration: 450 });
+          }
+        }
+      }
     } else if (state.mapMode === "static") {
       state.staticFeatures.forEach((entry, entryId) => {
         const active = entryId === id;
@@ -384,19 +404,21 @@
   function resetMapView() {
     state.selectedId = null;
     updateRowHighlight(null);
-    if (state.mapMode === "leaflet" && state.leafletMap) {
-      state.leafletMap.closePopup();
-      state.leafletFeatures.forEach((entry) => {
-        const badgeEl = entry.marker.getElement()?.querySelector(".map-pin-badge");
-        if (badgeEl) badgeEl.classList.remove("is-active");
-        entry.casings.forEach((casing) => {
-          casing.setStyle({ weight: entry.baseStyle.weight + 4, opacity: 0.75 });
+    if (state.mapMode === "maplibre" && state.map) {
+      if (state.mapPopup) state.mapPopup.remove();
+      if (state.routesGeoJson && state.map.getSource("impact-routes")) {
+        state.routesGeoJson.features.forEach((f) => {
+          f.properties.active = false;
         });
-        entry.lines.forEach((line) => line.setStyle(entry.baseStyle));
-        entry.marker.setZIndexOffset(0);
+        state.map.getSource("impact-routes").setData(state.routesGeoJson);
+      }
+      state.mapFeatures.forEach((entry) => {
+        const badgeEl = entry.markerEl.querySelector(".map-pin-badge");
+        if (badgeEl) badgeEl.classList.remove("is-active");
+        entry.markerEl.style.zIndex = "";
       });
-      if (state.leafletBounds && state.leafletBounds.isValid()) {
-        state.leafletMap.fitBounds(state.leafletBounds, { padding: [40, 40], maxZoom: 15 });
+      if (state.mapBounds && !state.mapBounds.isEmpty()) {
+        state.map.fitBounds(state.mapBounds, { padding: 48, maxZoom: 15, duration: 350 });
       }
     } else if (state.mapMode === "static") {
       state.staticFeatures.forEach((entry) => {
@@ -467,11 +489,17 @@
   function renderStaticDowntownMap(edition, reasonText) {
     clearTileFallbackTimer();
     const container = document.getElementById("downtown-map");
-    if (state.leafletMap) {
-      state.leafletMap.remove();
-      state.leafletMap = null;
+    if (state.mapPopup) {
+      state.mapPopup.remove();
+      state.mapPopup = null;
     }
-    state.leafletFeatures.clear();
+    if (state.map) {
+      state.map.remove();
+      state.map = null;
+    }
+    state.mapFeatures.clear();
+    state.routesGeoJson = null;
+    state.mapLoaded = false;
     state.staticFeatures.clear();
     state.mapMode = "static";
     container.textContent = "";
@@ -741,20 +769,26 @@
     container.appendChild(wrap);
   }
 
-  function declutterLeafletMarkers(map) {
-    if (!map || state.mapMode !== "leaflet") return;
+  function declutterMapMarkers(map) {
+    if (!map || state.mapMode !== "maplibre") return;
     const rawPts = [];
-    state.leafletFeatures.forEach((entry, id) => {
-      const pt = map.latLngToContainerPoint(entry.baseLatLng);
+    state.mapFeatures.forEach((entry, id) => {
+      const pt = map.project(entry.baseLngLat);
       rawPts.push({ id, x: pt.x, y: pt.y });
     });
     const adjusted = declutterPointList(rawPts, 34);
-    state.leafletFeatures.forEach((entry, id) => {
+    state.mapFeatures.forEach((entry, id) => {
       const pos = adjusted.get(id);
       if (pos) {
-        entry.marker.setLatLng(map.containerPointToLatLng([pos[0], pos[1]]));
+        entry.marker.setLngLat(map.unproject(pos));
       }
     });
+    if (state.selectedId && state.mapPopup && state.mapPopup.isOpen()) {
+      const selectedEntry = state.mapFeatures.get(state.selectedId);
+      if (selectedEntry) {
+        state.mapPopup.setLngLat(selectedEntry.marker.getLngLat());
+      }
+    }
   }
 
   function renderMap(edition) {
@@ -762,127 +796,239 @@
     const params = new URLSearchParams(window.location.search);
     const forceStatic = params.get("staticMap") === "1";
 
-    if (forceStatic || window.__leafletCssFailed || window.__leafletJsFailed || typeof L === "undefined") {
+    if (forceStatic || window.__maplibreCssFailed || window.__maplibreJsFailed || typeof maplibregl === "undefined") {
       renderStaticDowntownMap(edition, forceStatic ? "Static Downtown map" : "Map script unavailable · static Downtown map");
       return;
     }
 
-    const container = document.getElementById("downtown-map");
-    if (state.leafletMap) {
-      state.leafletMap.remove();
-      state.leafletMap = null;
+    if (!supportsWebGL()) {
+      renderStaticDowntownMap(edition, "WebGL unavailable · static Downtown map");
+      return;
     }
-    state.leafletFeatures.clear();
+
+    const container = document.getElementById("downtown-map");
+    if (state.mapPopup) {
+      state.mapPopup.remove();
+      state.mapPopup = null;
+    }
+    if (state.map) {
+      state.map.remove();
+      state.map = null;
+    }
+    state.mapFeatures.clear();
+    state.routesGeoJson = null;
     state.staticFeatures.clear();
-    state.tileErrorCount = 0;
-    state.loadedTileCount = 0;
-    state.mapMode = "leaflet";
+    state.mapLoaded = false;
+    state.mapErrorCount = 0;
+    state.mapMode = "maplibre";
     container.textContent = "";
 
     const modeNote = document.getElementById("map-mode-note");
     modeNote.hidden = true;
     modeNote.textContent = "";
 
-    const map = L.map(container, {
-      zoomControl: true,
-      scrollWheelZoom: false,
-      attributionControl: true,
-    });
-    state.leafletMap = map;
-
-    const tileLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
-    });
-
-    tileLayer.on("tileload", () => {
-      state.loadedTileCount += 1;
-    });
-
-    tileLayer.on("tileerror", () => {
-      state.tileErrorCount += 1;
-      if (state.tileErrorCount >= 4 && state.mapMode === "leaflet") {
-        renderStaticDowntownMap(edition, "Tiles failed · static Downtown map");
-      }
-    });
-    tileLayer.addTo(map);
-
-    state.tileFallbackTimer = setTimeout(() => {
-      if (state.mapMode === "leaflet" && state.loadedTileCount === 0) {
-        renderStaticDowntownMap(edition, "Tile timeout · static Downtown map");
-      }
-    }, 5000);
-
-    const bounds = L.latLngBounds([]);
-    const mappable = collectMappableItems(edition);
-
-    mappable.forEach(({ item, kind }) => {
-      const casings = [];
-      const lines = [];
-      let featureBounds = null;
-      const baseStyle = kind === "impact" ? getLineColorAndStyle(item) : null;
-
-      if (kind === "impact" && item.mapGeometry && Array.isArray(item.mapGeometry.segments)) {
-        item.mapGeometry.segments.forEach((seg) => {
-          const latlngs = seg.map(([la, ln]) => [la, ln]);
-          const casing = L.polyline(latlngs, {
-            color: "#FFFFFF",
-            weight: baseStyle.weight + 4,
-            opacity: 0.75,
-            interactive: false,
-          }).addTo(map);
-          casings.push(casing);
-
-          const line = L.polyline(latlngs, baseStyle).addTo(map);
-          line.on("click", () => selectItem(item.id, "map"));
-          lines.push(line);
-          latlngs.forEach((pt) => {
-            bounds.extend(pt);
-            if (!featureBounds) featureBounds = L.latLngBounds([pt]);
-            else featureBounds.extend(pt);
-          });
-        });
-      }
-
-      const basePinPos = L.latLng(item.resolvedPin[0], item.resolvedPin[1]);
-      bounds.extend(basePinPos);
-
-      const icon = L.divIcon({
-        className: "map-pin-icon",
-        html: `<span class="map-pin-badge ${kind === "event" ? "is-event" : "is-impact"}">${item.mapNumber}</span>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
+    let map;
+    try {
+      map = new maplibregl.Map({
+        container,
+        style: MAP_STYLE_URL,
+        center: [-79.3832, 43.651],
+        zoom: 13,
+        scrollZoom: false,
+        dragRotate: false,
+        pitchWithRotate: false,
+        attributionControl: true,
       });
-
-      const marker = L.marker(basePinPos, { icon }).addTo(map);
-      const popupHtml =
-        `<div class="map-popup-title">${item.mapNumber}. ${escapeHtml(item.title)}</div>` +
-        `<div class="map-popup-meta">${escapeHtml(item.locationName || "")}</div>`;
-      marker.bindPopup(popupHtml, { closeButton: false, offset: [0, -10] });
-      marker.on("click", () => selectItem(item.id, "map"));
-
-      state.leafletFeatures.set(item.id, {
-        marker,
-        baseLatLng: basePinPos,
-        casings,
-        lines,
-        baseStyle,
-        bounds: featureBounds,
-        item,
-      });
-    });
-
-    if (bounds.isValid()) {
-      state.leafletBounds = bounds;
-      map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
-    } else {
-      const defaultBounds = L.latLngBounds([43.638, -79.406], [43.666, -79.358]);
-      state.leafletBounds = defaultBounds;
-      map.fitBounds(defaultBounds);
+    } catch (_) {
+      renderStaticDowntownMap(edition, "WebGL initialization failed · static Downtown map");
+      return;
     }
 
-    declutterLeafletMarkers(map);
-    map.on("zoomend", () => declutterLeafletMarkers(map));
+    state.map = map;
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+
+    state.tileFallbackTimer = setTimeout(() => {
+      if (state.mapMode === "maplibre" && !state.mapLoaded) {
+        renderStaticDowntownMap(edition, "Map style timeout · static Downtown map");
+      }
+    }, 6000);
+
+    map.on("error", (ev) => {
+      if (state.mapMode !== "maplibre") return;
+      const msg = String(ev && ev.error && ev.error.message ? ev.error.message : "");
+      if (!state.mapLoaded) {
+        state.mapErrorCount += 1;
+        if (state.mapErrorCount >= 3 || /webgl|style/i.test(msg)) {
+          renderStaticDowntownMap(edition, "Vector tiles unavailable · static Downtown map");
+        }
+      }
+    });
+
+    map.on("load", () => {
+      if (state.map !== map || state.mapMode !== "maplibre") return;
+      clearTileFallbackTimer();
+      state.mapLoaded = true;
+
+      const bounds = new maplibregl.LngLatBounds();
+      const mappable = collectMappableItems(edition);
+      const routeFeatures = [];
+      const itemFeatureBounds = new Map();
+
+      mappable.forEach(({ item, kind }) => {
+        let featureBounds = null;
+        if (kind === "impact" && item.mapGeometry && Array.isArray(item.mapGeometry.segments)) {
+          const baseStyle = getLineColorAndStyle(item);
+          item.mapGeometry.segments.forEach((seg) => {
+            const coords = seg.map((pt) => toLngLat(pt));
+            routeFeatures.push({
+              type: "Feature",
+              properties: {
+                itemId: item.id,
+                color: baseStyle.color,
+                width: baseStyle.weight,
+                isDashed: item.category === "ttc",
+                active: false,
+              },
+              geometry: {
+                type: "LineString",
+                coordinates: coords,
+              },
+            });
+            coords.forEach((ll) => {
+              bounds.extend(ll);
+              if (!featureBounds) featureBounds = new maplibregl.LngLatBounds(ll, ll);
+              else featureBounds.extend(ll);
+            });
+          });
+        }
+        itemFeatureBounds.set(item.id, featureBounds);
+      });
+
+      state.routesGeoJson = {
+        type: "FeatureCollection",
+        features: routeFeatures,
+      };
+
+      map.addSource("impact-routes", {
+        type: "geojson",
+        data: state.routesGeoJson,
+      });
+
+      const sortKeyExpr = ["case", ["boolean", ["get", "active"], false], 10, 1];
+
+      map.addLayer({
+        id: "impact-routes-casing",
+        type: "line",
+        source: "impact-routes",
+        layout: {
+          "line-cap": "round",
+          "line-join": "round",
+          "line-sort-key": sortKeyExpr,
+        },
+        paint: {
+          "line-color": "#FFFFFF",
+          "line-width": ["+", ["get", "width"], ["case", ["boolean", ["get", "active"], false], 7, 4]],
+          "line-opacity": ["case", ["boolean", ["get", "active"], false], 0.94, 0.82],
+        },
+      });
+
+      map.addLayer({
+        id: "impact-routes-solid",
+        type: "line",
+        source: "impact-routes",
+        filter: ["==", ["get", "isDashed"], false],
+        layout: {
+          "line-cap": "round",
+          "line-join": "round",
+          "line-sort-key": sortKeyExpr,
+        },
+        paint: {
+          "line-color": ["get", "color"],
+          "line-width": ["+", ["get", "width"], ["case", ["boolean", ["get", "active"], false], 3, 0]],
+          "line-opacity": ["case", ["boolean", ["get", "active"], false], 1, 0.95],
+        },
+      });
+
+      map.addLayer({
+        id: "impact-routes-dashed",
+        type: "line",
+        source: "impact-routes",
+        filter: ["==", ["get", "isDashed"], true],
+        layout: {
+          "line-cap": "butt",
+          "line-join": "round",
+          "line-sort-key": sortKeyExpr,
+        },
+        paint: {
+          "line-color": ["get", "color"],
+          "line-width": ["+", ["get", "width"], ["case", ["boolean", ["get", "active"], false], 3, 0]],
+          "line-opacity": ["case", ["boolean", ["get", "active"], false], 1, 0.94],
+          "line-dasharray": [2.2, 1.5],
+        },
+      });
+
+      ["impact-routes-solid", "impact-routes-dashed"].forEach((layerId) => {
+        map.on("click", layerId, (ev) => {
+          const feat = ev.features && ev.features[0];
+          if (feat && feat.properties && feat.properties.itemId) {
+            selectItem(feat.properties.itemId, "map");
+          }
+        });
+        map.on("mouseenter", layerId, () => {
+          map.getCanvas().style.cursor = "pointer";
+        });
+        map.on("mouseleave", layerId, () => {
+          map.getCanvas().style.cursor = "";
+        });
+      });
+
+      state.mapPopup = new maplibregl.Popup({
+        closeButton: false,
+        closeOnClick: false,
+        offset: 18,
+        maxWidth: "280px",
+      });
+
+      mappable.forEach(({ item, kind }) => {
+        const baseLngLat = toLngLat(item.resolvedPin);
+        bounds.extend(baseLngLat);
+
+        const markerEl = el("button", "map-pin-icon");
+        markerEl.type = "button";
+        markerEl.setAttribute("aria-label", `${item.mapNumber}. ${item.title}`);
+        markerEl.appendChild(
+          el("span", `map-pin-badge ${kind === "event" ? "is-event" : "is-impact"}`, String(item.mapNumber))
+        );
+        markerEl.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          selectItem(item.id, "map");
+        });
+
+        const marker = new maplibregl.Marker({ element: markerEl, anchor: "center" })
+          .setLngLat(baseLngLat)
+          .addTo(map);
+
+        state.mapFeatures.set(item.id, {
+          marker,
+          markerEl,
+          baseLngLat,
+          bounds: itemFeatureBounds.get(item.id) || null,
+          item,
+        });
+      });
+
+      if (!bounds.isEmpty()) {
+        state.mapBounds = bounds;
+        map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+      } else {
+        const defaultBounds = new maplibregl.LngLatBounds([-79.406, 43.638], [-79.358, 43.666]);
+        state.mapBounds = defaultBounds;
+        map.fitBounds(defaultBounds, { padding: 48, duration: 0 });
+      }
+
+      declutterMapMarkers(map);
+      map.on("zoomend", () => declutterMapMarkers(map));
+    });
   }
 
   async function loadWeekend({ isManualRefresh = false } = {}) {

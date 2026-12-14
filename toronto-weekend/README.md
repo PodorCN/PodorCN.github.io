@@ -9,7 +9,7 @@ Answers three practical questions for the weekend:
 
 ## Files & Architecture
 
-- [`index.html`](index.html), [`styles.css`](styles.css), [`script.js`](script.js) — Elevated Sage-Paper broadsheet (`Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`), styled OpenStreetMap + static SVG dual map, pixel-space pin decluttering, and bidirectional pin/row linking.
+- [`index.html`](index.html), [`styles.css`](styles.css), [`script.js`](script.js) — Elevated Sage-Paper broadsheet (`Newsreader` + `Plus Jakarta Sans` + `JetBrains Mono`), MapLibre GL + OpenFreeMap Positron vector map with static SVG fallback, pixel-space pin decluttering, and bidirectional pin/row linking.
 - [`widget.html`](widget.html) — Standalone large widget preview showing top travel impacts, 1 verified Downtown deal, and major events without title truncation.
 - [`filters.js`](filters.js) — Browser & Node filtering/sorting/pin-staggering module matching the Python store rules.
 - [`scripts/weekend_store.py`](scripts/weekend_store.py) — Implements `saveWeekend` and `getWeekend` validation, 3-layer GO/long-term filtering, and edition archiving.
