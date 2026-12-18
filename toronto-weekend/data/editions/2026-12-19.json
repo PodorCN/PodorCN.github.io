@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "slug": "duo-lun-duo-zhou-mo-huo-dong",
+  "id": "2026-12-19",
+  "weekendStart": "2026-12-19",
+  "weekendEnd": "2026-12-20",
+  "dateLabel": "Sat, Dec 19 – Sun, Dec 20, 2026",
+  "shortDateLabel": "Dec 19–20 · Sat–Sun",
+  "updatedAt": "2026-12-18T16:00:00-05:00",
+  "refreshStatus": "ready",
+  "refreshSchedule": "Refreshed Fridays 4:00 PM (America/Toronto)",
+  "refreshWebhookUrl": "",
+  "verdict": {
+    "tone": "alert",
+    "headline": "Check Travel Impacts First",
+    "highlight": "Top impact: Front St E Westbound Closure (Sat 12:00–22:00; Sun 12:00–21:00)",
+    "counts": {
+      "events": 6,
+      "impacts": 2,
+      "deals": 6
+    }
+  },
+  "impacts": [
+    {
+      "id": "impact-front-st-e-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Front St E Westbound Closure",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Front St E (Cherry St to Trinity St)",
+      "startPoint": "Cherry St",
+      "endPoint": "Trinity St",
+      "dateRangeStart": "2026-12-19",
+      "dateRangeEnd": "2026-12-20",
+      "summary": "Westbound lanes closed for Distillery Winter Village crowd control; eastbound traffic remains open one-way.",
+      "sourceName": "City of Toronto / Ontario Post",
+      "sourceUrl": "https://ontariopost.ca/article/toronto-highway-and-road-closures-for-saturday-december-19-2026",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [
+          [
+            [
+              43.65242,
+              -79.35634
+            ],
+            [
+              43.65178,
+              -79.35968
+            ]
+          ]
+        ],
+        "pin": [
+          43.6521,
+          -79.35801
+        ]
+      }
+    },
+    {
+      "id": "impact-mill-trinity-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Mill St & Trinity St Full Closures",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Mill St (Parliament St to Cherry St) & Trinity St (Front St E to Mill St)",
+      "startPoint": "Parliament St / Front St E",
+      "endPoint": "Cherry St / Mill St",
+      "dateRangeStart": "2026-12-19",
+      "dateRangeEnd": "2026-12-20",
+      "summary": "Full street closures around the Distillery main entrances with very limited parking; take TTC 504A King or 121 bus instead.",
+      "sourceName": "City of Toronto / Ontario Post",
+      "sourceUrl": "https://ontariopost.ca/article/toronto-highway-and-road-closures-for-sunday-december-20-2026",
+      "mapGeometry": {
+        "type": "multi_polyline",
+        "segments": [
+          [
+            [
+              43.64972,
+              -79.36275
+            ],
+            [
+              43.65032,
+              -79.35948
+            ],
+            [
+              43.65093,
+              -79.3558
+            ]
+          ],
+          [
+            [
+              43.65178,
+              -79.35968
+            ],
+            [
+              43.65032,
+              -79.35948
+            ]
+          ]
+        ],
+        "pin": [
+          43.65105,
+          -79.35958
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event-distillery-winter-village",
+      "category": "event",
+      "title": "The Distillery Winter Village",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–22:00; Sun 10:00–21:00 (ticketed after 16:00)",
+      "locationName": "The Distillery Historic District (55 Mill St)",
+      "summary": "Toronto's flagship outdoor holiday market featuring a 56-foot silver fir tree, seasonal food cabins, and live carollers; causes afternoon and evening street closures nearby.",
+      "sourceName": "Distillery Winter Village",
+      "sourceUrl": "https://thedistillerywintervillage.com/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.65005,
+          -79.3584
+        ]
+      }
+    },
+    {
+      "id": "event-cavalcade-of-lights",
+      "category": "event",
+      "title": "Cavalcade of Lights & Public Ice Skating",
+      "day": "Sat & Sun",
+      "time": "Daily 10:00–22:00 (light installations illuminated 17:00–23:00)",
+      "locationName": "Nathan Phillips Square (100 Queen St W)",
+      "summary": "Free City of Toronto holiday lights display surrounding the official Christmas tree, with public skating open daily on the newly reopened outdoor rink.",
+      "sourceName": "City of Toronto",
+      "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6525,
+          -79.3835
+        ]
+      }
+    },
+    {
+      "id": "event-national-ballet-nutcracker",
+      "category": "event",
+      "title": "The Nutcracker — The National Ballet of Canada",
+      "day": "Sat & Sun",
+      "time": "Sat 14:00 & 19:00; Sun 13:00 & 17:30",
+      "locationName": "Four Seasons Centre for the Performing Arts (145 Queen St W)",
+      "summary": "James Kudelka's beloved holiday ballet production drawing capacity theater crowds to Queen & University across both matinee and evening performances.",
+      "sourceName": "National Ballet of Canada",
+      "sourceUrl": "https://national.ballet.ca/productions/the-nutcracker/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6507,
+          -79.386
+        ]
+      }
+    },
+    {
+      "id": "event-cirque-twas-the-night",
+      "category": "event",
+      "title": "'Twas the Night Before… by Cirque du Soleil",
+      "day": "Sat & Sun",
+      "time": "Sat 16:00 & 20:00; Sun 12:00 & 16:00",
+      "locationName": "Meridian Hall (1 Front St E)",
+      "summary": "Cirque du Soleil's high-flying holiday acrobatic production bringing large family audiences to Front St E and the St. Lawrence Market area.",
+      "sourceName": "TO Live / Cirque du Soleil",
+      "sourceUrl": "https://tolive.com/Event-Details-Page/reference/Cirque-Twas-The-Night-2026",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6468,
+          -79.3762
+        ]
+      }
+    },
+    {
+      "id": "event-leafs-vs-lightning",
+      "category": "event",
+      "title": "Toronto Maple Leafs vs. Tampa Bay Lightning",
+      "day": "Sat Only",
+      "time": "Sat 19:00 (doors open 18:00)",
+      "locationName": "Scotiabank Arena (40 Bay St)",
+      "summary": "NHL Atlantic Division matchup packing 19,000+ fans into Bay St and Union Station concourses on Saturday night.",
+      "sourceName": "Scotiabank Arena / NHL",
+      "sourceUrl": "https://www.scotiabankarena.com/events/detail/toronto-maple-leafs-vs-tampa-bay-lightning-3",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6435,
+          -79.3791
+        ]
+      }
+    },
+    {
+      "id": "event-raptors-vs-rockets",
+      "category": "event",
+      "title": "Toronto Raptors vs. Houston Rockets",
+      "day": "Sun Only",
+      "time": "Sun 15:30 (doors open 14:30)",
+      "locationName": "Scotiabank Arena (40 Bay St)",
+      "summary": "Weekend afternoon NBA showdown bringing 19,800 basketball fans to South Core and the Union Station pedestrian corridor.",
+      "sourceName": "Scotiabank Arena / NBA",
+      "sourceUrl": "https://www.scotiabankarena.com/events/detail/toronto-raptors-vs-houston-rockets-2",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6435,
+          -79.3791
+        ]
+      }
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-suzy-shier-eaton",
+      "category": "deal",
+      "offerTag": "UP TO 70% OFF",
+      "title": "Suzy Shier / Le Château — Holiday Style Event",
+      "day": "Sat & Sun",
+      "time": "Dec 19–20 (valid through Dec 24, mall hours)",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St, Level 1)",
+      "summary": "Up to 70% off storewide holiday dresses, sweaters, tailored separates, and winter outerwear; in-store promotion at CF Toronto Eaton Centre.",
+      "sourceName": "CF Toronto Eaton Centre / Suzy Shier",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    },
+    {
+      "id": "deal-lindt-chocolate-eaton",
+      "category": "deal",
+      "offerTag": "55% OFF",
+      "title": "Lindt Chocolate Shop — LINDOR Pick & Mix Holiday Sale",
+      "day": "Sat & Sun",
+      "time": "Dec 19–20 (mall hours)",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St, Level 1)",
+      "summary": "55% off LINDOR Pick & Mix custom bags containing 75 or more truffles; perfect for holiday gift bags and host gifts.",
+      "sourceName": "CF Toronto Eaton Centre / Lindt Canada",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    },
+    {
+      "id": "deal-laline-holiday-bundle",
+      "category": "deal",
+      "offerTag": "4 FOR $45",
+      "title": "Laline — Holiday Body Care Bundle",
+      "day": "Sat & Sun",
+      "time": "Dec 19–20 (mall hours)",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St, Level 1)",
+      "summary": "Select 4 full-size premium body care items (body scrubs, soufflés, and lotions) for $45; excludes gift sets and accessories.",
+      "sourceName": "CF Toronto Eaton Centre / Laline Canada",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    },
+    {
+      "id": "deal-eataly-wine-event",
+      "category": "deal",
+      "offerTag": "20% OFF",
+      "title": "Eataly Toronto — Holiday Italian Wine Showcase",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–23:00; Sun 10:00–22:00",
+      "locationName": "Eataly Toronto (CF Toronto Eaton Centre, Level 1 & 2)",
+      "summary": "20% off when purchasing 3 or more bottles of select regional Italian wines (Barolo, Chianti, Prosecco) for holiday entertaining.",
+      "sourceName": "CF Toronto Eaton Centre / Eataly Toronto",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    },
+    {
+      "id": "deal-ecco-shoes-winter-sale",
+      "category": "deal",
+      "offerTag": "UP TO 50% OFF",
+      "title": "ECCO Shoes — End-of-Season Footwear Sale",
+      "day": "Sat & Sun",
+      "time": "Dec 19–20 (mall hours)",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St, Level 2)",
+      "summary": "Up to 50% off select winter boots, waterproof leather shoes, and leather lifestyle accessories while supplies last.",
+      "sourceName": "CF Toronto Eaton Centre / ECCO Canada",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    },
+    {
+      "id": "deal-tostitos-holiday-popup",
+      "category": "deal",
+      "offerTag": "FREE SAMPLES & PHOTO",
+      "title": "Tostitos Season's Heatings Pop-Up",
+      "day": "Sat & Sun",
+      "time": "Dec 19–20, 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St, Trinity Court Level 3)",
+      "summary": "Complimentary festive pop-up experience featuring free warm queso dip tastings, custom holiday portrait photo cards, and savings coupons.",
+      "sourceName": "CF Toronto Eaton Centre / Tostitos Canada",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/promotions"
+    }
+  ]
+}
