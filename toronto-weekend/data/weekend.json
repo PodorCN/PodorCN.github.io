@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
   "slug": "duo-lun-duo-zhou-mo-huo-dong",
-  "id": "2026-12-19",
-  "weekendStart": "2026-12-19",
-  "weekendEnd": "2026-12-20",
-  "dateLabel": "Sat, Dec 19 – Sun, Dec 20, 2026",
-  "shortDateLabel": "Dec 19–20 · Sat–Sun",
-  "updatedAt": "2026-12-18T16:20:00-05:00",
+  "id": "2026-12-26",
+  "weekendStart": "2026-12-26",
+  "weekendEnd": "2026-12-27",
+  "dateLabel": "Sat, Dec 26 – Sun, Dec 27, 2026",
+  "shortDateLabel": "Dec 26–27 · Sat–Sun",
+  "updatedAt": "2026-12-25T16:00:00-05:00",
   "refreshStatus": "ready",
   "refreshSchedule": "Refreshed Fridays 4:00 PM (America/Toronto)",
   "refreshWebhookUrl": "",
@@ -16,7 +16,7 @@
     "highlight": "Top impact: Front St E Westbound Closure (Sat 12:00–22:00; Sun 12:00–21:00)",
     "counts": {
       "events": 6,
-      "impacts": 4,
+      "impacts": 2,
       "deals": 6
     }
   },
@@ -32,11 +32,11 @@
       "locationName": "Front St E (Cherry St to Trinity St)",
       "startPoint": "Cherry St",
       "endPoint": "Trinity St",
-      "dateRangeStart": "2026-12-19",
-      "dateRangeEnd": "2026-12-20",
+      "dateRangeStart": "2026-12-26",
+      "dateRangeEnd": "2026-12-27",
       "summary": "Westbound lanes closed for Distillery Winter Village crowd control; eastbound traffic remains open one-way.",
       "sourceName": "City of Toronto Traffic Alert",
-      "sourceUrl": "https://x.com/cityoftoronto/status/2120233830388810173",
+      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
       "mapGeometry": {
         "type": "polyline",
         "segments": [
@@ -68,11 +68,11 @@
       "locationName": "Mill St (Parliament St to Cherry St) & Trinity St (Front St E to Mill St)",
       "startPoint": "Parliament St / Front St E",
       "endPoint": "Cherry St / Mill St",
-      "dateRangeStart": "2026-12-19",
-      "dateRangeEnd": "2026-12-20",
-      "summary": "Full street closures around the Distillery main entrances with very limited parking; take TTC 504A King to Distillery Loop or walk from Union Station.",
+      "dateRangeStart": "2026-12-26",
+      "dateRangeEnd": "2026-12-27",
+      "summary": "Full street closures around the Distillery main entrances with very limited parking; take TTC 504A King or replacement bus to Distillery Loop or walk from Union Station.",
       "sourceName": "City of Toronto Traffic Alert",
-      "sourceUrl": "https://x.com/cityoftoronto/status/2120233830388810173",
+      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
       "mapGeometry": {
         "type": "multi_polyline",
         "segments": [
@@ -106,118 +106,6 @@
           -79.35958
         ]
       }
-    },
-    {
-      "id": "impact-edward-st-hoist",
-      "category": "road_closure",
-      "severity": "moderate",
-      "subType": "road_full",
-      "title": "Edward St Full Closure",
-      "day": "Sun Only",
-      "time": "Sun 07:00–19:00",
-      "locationName": "Edward St (Bay St to Yonge St)",
-      "startPoint": "Bay St",
-      "endPoint": "Yonge St",
-      "dateRangeStart": "2026-12-20",
-      "dateRangeEnd": "2026-12-20",
-      "summary": "Full road closure between Bay St and Yonge St for a mobile crane hoist; detour via Queen St W or Dundas St.",
-      "sourceName": "City of Toronto Road Restrictions",
-      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
-      "mapGeometry": {
-        "type": "polyline",
-        "segments": [
-          [
-            [
-              43.656409,
-              -79.384136
-            ],
-            [
-              43.656431,
-              -79.384007
-            ],
-            [
-              43.656455,
-              -79.383878
-            ],
-            [
-              43.656527,
-              -79.383502
-            ],
-            [
-              43.656601,
-              -79.383164
-            ],
-            [
-              43.656985,
-              -79.381342
-            ],
-            [
-              43.657014,
-              -79.381202
-            ]
-          ]
-        ],
-        "pin": [
-          43.6566,
-          -79.38316
-        ]
-      }
-    },
-    {
-      "id": "impact-chestnut-st-closure",
-      "category": "road_closure",
-      "severity": "moderate",
-      "subType": "road_full",
-      "title": "Chestnut St Full Closure",
-      "day": "Sun Only",
-      "time": "Sun 09:00–17:00",
-      "locationName": "Chestnut St (Armoury St to Dundas St W)",
-      "startPoint": "Armoury St",
-      "endPoint": "Dundas St W",
-      "dateRangeStart": "2026-12-20",
-      "dateRangeEnd": "2026-12-20",
-      "summary": "Full road closure for HVAC equipment replacement; local access via Dundas St W and Armoury St, with short detours near University Ave.",
-      "sourceName": "City of Toronto Road Restrictions",
-      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
-      "mapGeometry": {
-        "type": "polyline",
-        "segments": [
-          [
-            [
-              43.653803,
-              -79.385397
-            ],
-            [
-              43.654044,
-              -79.385499
-            ],
-            [
-              43.654488,
-              -79.385683
-            ],
-            [
-              43.654934,
-              -79.385869
-            ],
-            [
-              43.655248,
-              -79.386001
-            ],
-            [
-              43.655568,
-              -79.386138
-            ],
-            [
-              43.655948,
-              -79.386299
-            ]
-          ]
-        ],
-        "pin": [
-          43.65493,
-          -79.38587
-        ]
-      }
     }
   ],
   "events": [
@@ -226,9 +114,9 @@
       "category": "event",
       "title": "The Distillery Winter Village",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–21:00 (tickets required from 16:00)",
+      "time": "Sat 11:00–22:00; Sun 11:00–21:00 (tickets required from 16:00)",
       "locationName": "The Distillery Historic District (55 Mill St)",
-      "summary": "Toronto's flagship outdoor holiday market with its signature Christmas tree, vendor cabins, live entertainment, and food and drinks; entry is free before 16:00, with timed tickets required afterward.",
+      "summary": "Toronto's flagship outdoor holiday market featuring the 16.8-metre Christmas tree, vendor cabins, live entertainment, and heated outdoor bars; entry is free before 16:00 with timed tickets required afterward.",
       "sourceName": "The Distillery Winter Village",
       "sourceUrl": "https://thedistillerywintervillage.com/",
       "mapGeometry": {
@@ -240,31 +128,13 @@
       }
     },
     {
-      "id": "event-holiday-fair-square",
-      "category": "event",
-      "title": "Holiday Fair in the Square — Final Weekend",
-      "day": "Sat & Sun",
-      "time": "Sat & Sun 12:00–22:00",
-      "locationName": "Sankofa Square (1 Dundas St E)",
-      "summary": "Final weekend of the free outdoor holiday festival at Yonge & Dundas with a carousel, curling rink, fireside lounge, artisan market, and live entertainment; donations support Epilepsy Toronto.",
-      "sourceName": "Holiday Fair in the Square",
-      "sourceUrl": "https://fairinthesquare.ca/",
-      "mapGeometry": {
-        "type": "point",
-        "pin": [
-          43.6561,
-          -79.3802
-        ]
-      }
-    },
-    {
       "id": "event-cavalcade-of-lights",
       "category": "event",
       "title": "Cavalcade of Lights",
       "day": "Sat & Sun",
-      "time": "Lights nightly 18:00–23:00; rink daily 10:00–22:00",
+      "time": "Lights nightly 17:00–23:00; rink daily 10:00–22:00",
       "locationName": "Nathan Phillips Square (100 Queen St W)",
-      "summary": "City of Toronto's holiday light festival with 300,000+ LED lights, about 200 illuminated stars, and art installations lit nightly 18:00–23:00; the outdoor rink is open daily 10:00–22:00 for free leisure skating.",
+      "summary": "City of Toronto's holiday festival illuminating Nathan Phillips Square with 300,000+ LED lights, glowing art installations, and the official Christmas tree, with free public skating at the square's outdoor rink.",
       "sourceName": "City of Toronto",
       "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/",
       "mapGeometry": {
@@ -276,132 +146,150 @@
       }
     },
     {
-      "id": "event-harbourfrost",
+      "id": "event-nutcracker-national-ballet",
       "category": "event",
-      "title": "HarbourFrost — Final Weekend",
+      "title": "The National Ballet of Canada — The Nutcracker",
       "day": "Sat & Sun",
-      "time": "Sat 12:00–21:00; Sun 12:00–18:00 (DJ Skate Sat 20:00–22:00)",
-      "locationName": "Harbourfront Centre (235 Queens Quay W)",
-      "summary": "Final weekend of Harbourfront Centre's free winter festival: DJ Skate Night on Saturday 20:00–22:00 with free skate rentals while supplies last, Illuminair fire shows at 18:45 and 21:00, and the Under the Winter Sky Indigenous solstice gathering Sunday 14:00–16:00.",
-      "sourceName": "Harbourfront Centre",
-      "sourceUrl": "https://harbourfrontcentre.com/series/harbourfrost/",
+      "time": "Sat & Sun 14:00 & 19:00",
+      "locationName": "Four Seasons Centre for the Performing Arts (145 Queen St W)",
+      "summary": "James Kudelka's renowned holiday ballet performance set to Tchaikovsky's iconic score, drawing festive theatre crowds to Queen Street West and University Avenue.",
+      "sourceName": "The National Ballet of Canada",
+      "sourceUrl": "https://national.ballet.ca/productions/the-nutcracker/",
       "mapGeometry": {
         "type": "point",
         "pin": [
-          43.6387,
-          -79.3818
+          43.6507,
+          -79.386
         ]
       }
     },
     {
-      "id": "event-st-lawrence-winter-market",
+      "id": "event-cirque-twas-the-night-before",
       "category": "event",
-      "title": "St. Lawrence Market Winter Market",
+      "title": "Cirque du Soleil — 'Twas the Night Before...",
       "day": "Sat & Sun",
-      "time": "Sat & Sun 10:00–19:00",
-      "locationName": "St. Lawrence Market, Market Street (92–95 Front St E)",
-      "summary": "Free outdoor winter market on Market Street with 75+ makers and vintage sellers, free Santa photos 12:00–15:00, and The Photo Bus 12:00–19:00.",
-      "sourceName": "St. Lawrence Market",
-      "sourceUrl": "https://www.stlawrencemarket.com/events/event_detail/731/Winter%20Market",
+      "time": "Sat 12:00 & 16:00; Sun 12:00 & 16:00",
+      "locationName": "Meridian Hall (1 Front St E)",
+      "summary": "Cirque du Soleil's high-energy acrobatic spectacle reimagines the classic holiday poem with aerial stunts and choreography at Meridian Hall across from Union Station.",
+      "sourceName": "TO Live / Cirque du Soleil",
+      "sourceUrl": "https://tolive.com/Meridian-Hall",
       "mapGeometry": {
         "type": "point",
         "pin": [
-          43.6487,
-          -79.3716
+          43.6468,
+          -79.3764
         ]
       }
     },
     {
-      "id": "event-evergreen-winter-market",
+      "id": "event-boxing-day-eaton-centre",
       "category": "event",
-      "title": "Evergreen Winter Market — Final Market",
-      "day": "Sun Only",
-      "time": "Sun 11:00–17:00",
-      "locationName": "Evergreen Brick Works (550 Bayview Ave)",
-      "summary": "Final market of the season with Ontario vintage and artisan vendors, a free art studio, and a free Winter Solstice Lantern Walk at 16:30; public skating in Koerner Gardens is weather permitting.",
-      "sourceName": "Evergreen Brick Works",
-      "sourceUrl": "https://www.evergreen.ca/evergreen-brick-work/events/winter-market/",
+      "title": "Boxing Day & Weekend Rush at CF Toronto Eaton Centre",
+      "day": "Sat & Sun",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Downtown Toronto's retail landmark opens at 8:00 AM on Boxing Day, drawing major shopping crowds and heavy pedestrian traffic to Yonge and Queen streets throughout the weekend.",
+      "sourceName": "CF Toronto Eaton Centre",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre",
       "mapGeometry": {
         "type": "point",
         "pin": [
-          43.6845,
-          -79.3651
+          43.6544,
+          -79.3807
+        ]
+      }
+    },
+    {
+      "id": "event-rom-holidays",
+      "category": "event",
+      "title": "ROM for the Holidays",
+      "day": "Sat & Sun",
+      "time": "Sat & Sun 10:00–17:30",
+      "locationName": "Royal Ontario Museum (100 Queen's Park)",
+      "summary": "The Royal Ontario Museum launches holiday family programming including hands-on science activities, live cultural performances, and full access to museum galleries and special exhibitions.",
+      "sourceName": "Royal Ontario Museum",
+      "sourceUrl": "https://www.rom.on.ca/en/whats-on/rom-for-the-holidays",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6677,
+          -79.3948
         ]
       }
     }
   ],
   "deals": [
     {
-      "id": "deal-lindt-lindor-55-off",
+      "id": "deal-eataly-panettone-30-off",
       "category": "deal",
-      "offerTag": "55% OFF",
-      "title": "Lindt Chocolate — LINDOR Pick & Mix",
+      "offerTag": "30% OFF",
+      "title": "Eataly — Boxing Day Panettone & Pandoro Sale",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (ends Sun 23:59)",
-      "locationName": "Lindt Chocolate · CF Toronto Eaton Centre (220 Yonge St)",
-      "summary": "Save 55% on LINDOR-only Pick & Mix when you buy 2,000 g or more — $4.94 per 100 g (reg. $10.99). Regular-priced items only; excludes gift cards, gifting, Maître Creations, drinks, and Couverture.",
-      "sourceName": "CF Toronto Eaton Centre Offers",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/lindt---save-55-on-lindor-pick--mix-c81c5"
-    },
-    {
-      "id": "deal-eataly-vino-days",
-      "category": "deal",
-      "offerTag": "20% OFF",
-      "title": "Eataly — Vino Days Wine Offer",
-      "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (ends Sun Dec 20)",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00 (ends Dec 28)",
       "locationName": "Eataly · CF Toronto Eaton Centre (220 Yonge St)",
-      "summary": "Vino Days: save 20% when you buy 3 or more bottles of Italian wines and spirits at Eataly, with guided tastings and workshops running through Sunday, Dec 20.",
+      "summary": "Keep the festive spirit going with 30% off when you mix and match 2 or more panettone and pandoro at Eataly; valid in-store at CF Toronto Eaton Centre from December 26–28, 2026.",
       "sourceName": "CF Toronto Eaton Centre Offers",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/eataly---20-off-when-you-buy-3-bottles-of-wine-1f684"
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/boxing-day-sale-buy-2-get-30-off-fe66f"
     },
     {
-      "id": "deal-laline-4-for-45",
+      "id": "deal-bath-body-works-semi-annual",
       "category": "deal",
-      "offerTag": "4 FOR $45",
-      "title": "Laline — Full-Size Holiday Body Care",
+      "offerTag": "50–75% OFF",
+      "title": "Bath & Body Works — Semi-Annual Sale",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (ends Dec 31)",
-      "locationName": "Laline · CF Toronto Eaton Centre (220 Yonge St)",
-      "summary": "Choose any four full-size holiday body care items for $45 from the Fire Roasted Vanilla, Sparkling Berry, Sandalwood, and Spiced Apple collections; cannot be combined with other offers.",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00",
+      "locationName": "Bath & Body Works · CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Semi-Annual Sale begins on Boxing Day with select body care and home fragrance items discounted 50% to 75% off, along with the return of nostalgic vault fragrances in-store.",
       "sourceName": "CF Toronto Eaton Centre Offers",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/laline---445-full-size-holiday-body-care-3bed2"
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/bath--body-works---semi-annual-sale-starts-dec-26-2ec19"
     },
     {
-      "id": "deal-laderach-charm",
+      "id": "deal-urban-planet-boxing-day",
       "category": "deal",
-      "offerTag": "FREE CHARM",
-      "title": "Läderach Switzerland — Holiday Charm Gift",
+      "offerTag": "UP TO 80% OFF",
+      "title": "Urban Planet — Boxing Day Storewide Blowout",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (ends Dec 27)",
-      "locationName": "Läderach Switzerland · CF Toronto Eaton Centre (220 Yonge St)",
-      "summary": "Receive an exclusive limited-edition Läderach holiday charm with any purchase of $89 or more; while supplies last.",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00 (ends Jan 3)",
+      "locationName": "Urban Planet · CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Storewide Boxing Day blowout with apparel and accessory discounts up to 80% off and doorbuster deals starting at $5; running through January 3, 2027.",
       "sourceName": "CF Toronto Eaton Centre Offers",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/limited-edition---laderach-charm-6b398"
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/urban-planet---set-your-alarms-for-the-biggest-sale-of-the-year-e2d85"
     },
     {
-      "id": "deal-pandora-bracelet",
+      "id": "deal-michael-kors-boxing-day-50-off",
       "category": "deal",
-      "offerTag": "FREE BRACELET",
-      "title": "Pandora — Free Bracelet Event",
+      "offerTag": "EXTRA 50% OFF",
+      "title": "Michael Kors — Boxing Day Sale",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00 (ends Dec 25)",
-      "locationName": "Pandora · CF Toronto Eaton Centre (220 Yonge St)",
-      "summary": "Spend $145 to receive a free sterling silver bangle or $250 to receive a free 14k gold-plated bangle; terms and conditions apply.",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00",
+      "locationName": "Michael Kors · CF Toronto Eaton Centre Space C020B (220 Yonge St)",
+      "summary": "Enjoy an extra 50% discount on marked-down handbag, footwear, and apparel sale styles in-store; terms, conditions, and exclusions apply while supplies last.",
       "sourceName": "CF Toronto Eaton Centre Offers",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/pandora-free-bracelet-event-7b526"
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/michael-kors---boxing-day-sale-extra-50-off-sale-styles-23006"
     },
     {
-      "id": "deal-tostitos-card-shop",
+      "id": "deal-sport-chek-under-armour-40-off",
       "category": "deal",
-      "offerTag": "FREE PORTRAIT",
-      "title": "Tostitos — Season's Heatings Card Shop",
+      "offerTag": "UP TO 40% OFF",
+      "title": "Sport Chek — Under Armour Apparel Event",
       "day": "Sat & Sun",
-      "time": "Sat 10:00–22:00; Sun 10:00–19:00",
-      "locationName": "Trinity Court, CF Toronto Eaton Centre L3 (220 Yonge St)",
-      "summary": "Visit the Season's Heatings Card Shop to try new Spicy Salsa Con Queso and get your own holiday portrait at Trinity Court, Level 3; open Dec 17–20 only.",
-      "sourceName": "CF Toronto Eaton Centre Events",
-      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/news-events/e/tostitos-holiday-pop-up"
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00",
+      "locationName": "Sport Chek · CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Save up to 40% off the ticket price on select Under Armour workout and lifestyle apparel in-store; excludes Tech Tees, Icon Fleece, and clearance items.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/under-armour-apparel-up-to-40-off-5ae5e"
+    },
+    {
+      "id": "deal-harry-rosen-2-for-200",
+      "category": "deal",
+      "offerTag": "2 FOR $200",
+      "title": "Harry Rosen — Menswear Special Event",
+      "day": "Sat & Sun",
+      "time": "Sat 08:00–22:00; Sun 10:00–19:00",
+      "locationName": "Harry Rosen · CF Toronto Eaton Centre Level 3 (220 Yonge St)",
+      "summary": "Special Boxing Week promotion offering select luxury menswear and designer essentials at 2 for $200 in-store at CF Toronto Eaton Centre Level 3.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/harry-rosen---2-for-200-93a88"
     }
   ]
 }
