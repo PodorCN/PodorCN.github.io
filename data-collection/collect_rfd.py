@@ -6,32 +6,32 @@ This script is meant to be run by a cron job. It only uses the Python standard
 library, so no pip install is required.
 
 It will:
-  1. Request RedFlagDeals Hot Deals with the approved category filter.
-  2. Solve the RFD proof-of-work challenge if needed.
-  3. Parse the topic cards.
-  4. Apply filters:
+  1. Request RedFlagDeals Hot Deals via the `/api/topics` JSON API with the approved category filter.
+  2. Skip sponsored/sticky banners and YMMV-labelled offers.
+  3. Apply filters:
      - exclude title keywords: home depot, tv/television/oled, ymmv, beer
      - exclude dealer keyword: beer
      - exclude movies (bluray/dvd/4K UHD releases) — games are kept
      - exclude K-Cup / Keurig coffee pods
      - exclude deals that name a non-Ontario address
      - gift card / giftcard => heat +50
-  5. Sort by heat, keep top 12, write daily-scoop/data/rfd-deals.json.
+  4. Sort by heat, keep top 12, write daily-scoop/data/rfd-deals.json.
 """
 
 import gzip
-import hashlib
 import json
 import os
 import re
 import sys
 import urllib.parse
 import urllib.request
-from html.parser import HTMLParser
 
 # Approved RFD categories only (11 categories).
 ALLOWED_CATEGORY_IDS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 53]
-BASE_URL = "https://forums.redflagdeals.com/hot-deals-f9/"
+API_URL = "https://forums.redflagdeals.com/api/topics"
+API_PAGES = 3
+API_PER_PAGE = 40
+MAX_AGE_DAYS = 7
 
 EXCLUDED_TITLE_PATTERNS = [
     re.compile(r"home\s+depot", re.I),
@@ -137,160 +137,88 @@ def normalize_deal(title, dealer):
     return brand, discount, item
 
 
-def fetch(url, cookie=None):
+def fetch_json(url):
     headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json",
         "Accept-Encoding": "gzip",
     }
-    if cookie:
-        headers["Cookie"] = cookie
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=30) as resp:
         data = resp.read()
         if resp.headers.get("Content-Encoding") == "gzip":
             data = gzip.decompress(data)
-        return data.decode("utf-8", "replace")
+        return json.loads(data.decode("utf-8", "replace"))
 
 
-def solve_challenge(html):
-    """Solve RFD's proof-of-work challenge and return the cookie string."""
-    nonce = re.search(r"challenge_nonce:'([^']+)'", html)
-    hmac = re.search(r"challenge_hmac:'([^']+)'", html)
-    diff = re.search(r"difficulty:'(\d+)'", html)
-    diff_char = re.search(r"difficulty_char:'([^']+)'", html)
-    issued = re.search(r"issued_at:'([^']+)'", html)
-    duration = re.search(r"cookie_duration:'([^']+)'", html)
-    if not all([nonce, hmac, diff, diff_char, issued, duration]):
-        raise RuntimeError("Could not find RFD challenge data")
+def fetch_cards():
+    """Fetch recent Hot Deals cards from RFD's JSON topics API."""
+    from datetime import datetime, timedelta, timezone
 
-    nonce = nonce.group(1)
-    hmac = hmac.group(1)
-    difficulty = int(diff.group(1))
-    char = diff_char.group(1)
-    issued = issued.group(1)
-    duration = duration.group(1)
-    prefix = char * difficulty
+    cutoff = datetime.now(timezone.utc) - timedelta(days=MAX_AGE_DAYS)
+    seen = set()
+    recent_cards = []
+    active_cards = []
+    cats = ",".join(str(i) for i in ALLOWED_CATEGORY_IDS)
 
-    for i in range(1, 2000000):
-        digest = hashlib.sha256(f"{nonce}{issued}{i}".encode()).hexdigest()
-        if digest.startswith(prefix):
-            return (
-                f"pow_bypass={nonce}|{issued}|{i}|{digest}|{hmac}; "
-                f"domain=.redflagdeals.com; path=/; max-age={duration}; "
-                "SameSite=Lax; Secure"
-            )
-    raise RuntimeError("Could not solve RFD challenge")
-
-
-class RFDCardParser(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.cards = []
-        self.card = None
-        self.li_depth = 0
-        self.field = None
-        self.buf = []
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = attrs.get("class", "").split()
-
-        if tag == "li" and "topic-card" in classes and self.card is None:
-            self.card = {
-                "href": "",
-                "title": "",
-                "dealer": "",
-                "date": "",
-                "votes": 0,
-                "posts": 0,
+    for page in range(1, API_PAGES + 1):
+        query = urllib.parse.urlencode({
+            "forum_id": "9",
+            "per_page": str(API_PER_PAGE),
+            "c": cats,
+            "st": str(MAX_AGE_DAYS),
+            "page": str(page),
+        })
+        url = f"{API_URL}?{query}"
+        if page == 1:
+            print(f"Fetching {url} (pages 1-{API_PAGES})")
+        payload = fetch_json(url)
+        topics = payload.get("topics") or []
+        if not topics:
+            break
+        for t in topics:
+            tid = t.get("topic_id")
+            if tid in seen:
+                continue
+            seen.add(tid)
+            # type == 1 are sponsored/sticky banners; keep organic user deals only.
+            if t.get("type", 0) != 0:
+                continue
+            offer = t.get("offer") or {}
+            if str(offer.get("label") or "").strip().lower() == "ymmv":
+                continue
+            title = (t.get("title") or "").strip()
+            web_path = (t.get("web_path") or "").strip()
+            if not title or not web_path:
+                continue
+            post_time = (t.get("post_time") or "").strip()
+            card = {
+                "href": web_path,
+                "title": title,
+                "dealer": (offer.get("dealer_name") or "").strip(),
+                "date": post_time,
+                "votes": int(t.get("score") or 0),
+                "posts": int(t.get("total_replies") or 0),
             }
-            self.li_depth = 1
-            return
+            active_cards.append(card)
+            try:
+                if datetime.fromisoformat(post_time) >= cutoff:
+                    recent_cards.append(card)
+            except Exception:
+                pass
 
-        if self.card is None:
-            return
-
-        if tag == "li":
-            self.li_depth += 1
-            return
-
-        if tag == "a" and "thread_info" in classes:
-            self.card["href"] = attrs.get("href", "")
-        elif tag == "h3" and "thread_title" in classes:
-            self.field = "title"
-            self.buf = []
-        elif tag == "div" and "dealer_name" in classes:
-            self.field = "dealer"
-            self.buf = []
-        elif tag == "time" and "topic_time" in classes:
-            self.field = "date"
-            self.card["date"] = attrs.get("datetime", "")
-            self.buf = []
-        elif tag == "span" and "votes" in classes:
-            self.field = "votes"
-            self.buf = []
-        elif tag == "span" and "posts" in classes:
-            self.field = "posts"
-            self.buf = []
-
-    def handle_data(self, data):
-        if self.card is not None and self.field in ("title", "dealer", "votes", "posts"):
-            self.buf.append(data)
-
-    def handle_endtag(self, tag):
-        if self.card is None:
-            return
-
-        if tag == "li":
-            self.li_depth -= 1
-            if self.li_depth == 0:
-                self._finish_card()
-            return
-
-        if tag in ("h3", "div", "time", "span") and self.field:
-            if self.field in ("title", "dealer", "votes", "posts"):
-                text = " ".join("".join(self.buf).split())
-                if self.field in ("votes", "posts"):
-                    match = re.search(r"-?\d+", text)
-                    self.card[self.field] = int(match.group()) if match else 0
-                else:
-                    self.card[self.field] = text
-            self.field = None
-            self.buf = []
-
-    def _finish_card(self):
-        if self.card and self.card.get("title") and self.card.get("href"):
-            self.cards.append(self.card)
-        self.card = None
-        self.field = None
-        self.buf = []
-        self.li_depth = 0
+    return recent_cards if len(recent_cards) >= 12 else active_cards
 
 
 def main():
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     out_path = os.path.join(repo_root, "daily-scoop", "data", "rfd-deals.json")
 
-    query = urllib.parse.urlencode({
-        "c": ",".join(str(i) for i in ALLOWED_CATEGORY_IDS),
-        "st": "7",
-    })
-    url = f"{BASE_URL}?{query}"
-
-    print(f"Fetching {url}")
-    html = fetch(url)
-
-    if "challenge_nonce" in html:
-        print("Solving RFD challenge...")
-        cookie = solve_challenge(html)
-        html = fetch(url, cookie)
-
-    parser = RFDCardParser()
-    parser.feed(html)
+    cards = fetch_cards()
 
     deals = []
-    for card in parser.cards:
+    for card in cards:
         title = card.get("title", "")
         dealer = card.get("dealer", "")
         if is_excluded(title, dealer):
@@ -332,6 +260,9 @@ def main():
 
     deals.sort(key=sort_key)
     deals = deals[:12]
+
+    if not deals:
+        raise RuntimeError("No qualifying RFD deals found; refusing to overwrite with empty list")
 
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as fh:
