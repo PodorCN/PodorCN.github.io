@@ -7,23 +7,10 @@
     "discount": "$3",
     "item": "Chapman’s Annual Coupon for 2027",
     "date": "2026-12-29T16:12:49+00:00",
-    "votes": 319,
-    "posts": 30,
+    "votes": 406,
+    "posts": 41,
     "giftCard": false,
-    "heat": 319
-  },
-  {
-    "title": "HP Everyday 16 Odyssey Gray Laptop Backpack --$11.50",
-    "href": "https://forums.redflagdeals.com/hp-hp-everyday-16-odyssey-gray-laptop-backpack-11-50-2838069/",
-    "dealer": "HP",
-    "brand": "HP",
-    "discount": "$11.50",
-    "item": "Everyday 16 Odyssey Gray Laptop Backpack",
-    "date": "2026-12-26T16:29:54+00:00",
-    "votes": 102,
-    "posts": 28,
-    "giftCard": false,
-    "heat": 102
+    "heat": 406
   },
   {
     "title": "Costco West |Dec 28 - Jan 3| 329 pics| Week #52",
@@ -33,10 +20,10 @@
     "discount": "",
     "item": "West - Dec 28 - Jan 3 - 329 pics - Week #52",
     "date": "2026-12-29T06:28:54+00:00",
-    "votes": 96,
-    "posts": 20,
+    "votes": 106,
+    "posts": 21,
     "giftCard": false,
-    "heat": 96
+    "heat": 106
   },
   {
     "title": "Dollarama Deals (Dec 28, 2026)",
@@ -46,10 +33,49 @@
     "discount": "",
     "item": "Deals Dec 28, 2026",
     "date": "2026-12-28T14:26:20+00:00",
-    "votes": 61,
-    "posts": 4,
+    "votes": 65,
+    "posts": 5,
     "giftCard": false,
-    "heat": 61
+    "heat": 65
+  },
+  {
+    "title": "footlocker.ca toronto blue jays world series hat , snapback and fitted",
+    "href": "https://forums.redflagdeals.com/foot-locker-footlocker-ca-toronto-blue-jays-world-series-hat-snapback-fitted-2837845/",
+    "dealer": "Foot Locker",
+    "brand": "Foot Locker",
+    "discount": "",
+    "item": "footlocker.ca toronto blue jays world series hat , snapback and fitted",
+    "date": "2026-12-24T16:54:24+00:00",
+    "votes": 58,
+    "posts": 21,
+    "giftCard": false,
+    "heat": 58
+  },
+  {
+    "title": "Free Game - Another Crab's Treasure",
+    "href": "https://forums.redflagdeals.com/epic-games-free-game-another-crabs-treasure-2838501/",
+    "dealer": "Epic Games",
+    "brand": "Epic Games",
+    "discount": "Free",
+    "item": "Game - Another Crab's Treasure",
+    "date": "2026-12-30T16:07:42+00:00",
+    "votes": 55,
+    "posts": 1,
+    "giftCard": false,
+    "heat": 55
+  },
+  {
+    "title": "costco clothing deal",
+    "href": "https://forums.redflagdeals.com/costco-costco-clothing-deal-2838507/",
+    "dealer": "Costco",
+    "brand": "Costco",
+    "discount": "",
+    "item": "clothing deal",
+    "date": "2026-12-30T16:33:39+00:00",
+    "votes": 54,
+    "posts": 9,
+    "giftCard": false,
+    "heat": 54
   },
   {
     "title": "ebox ftth 1Gbps $55 montly (69) $100 gift card",
@@ -59,36 +85,36 @@
     "discount": "$55",
     "item": "ftth 1Gbps montly 69 $100 gift card",
     "date": "2026-12-26T21:56:00+00:00",
-    "votes": 3,
-    "posts": 22,
-    "giftCard": true,
-    "heat": 53
-  },
-  {
-    "title": "[SDM] Kobo Clara BW (Black and White) eReader - $135",
-    "href": "https://forums.redflagdeals.com/shoppers-drug-mart-sdm-kobo-clara-bw-black-white-ereader-135-2838300/",
-    "dealer": "Shoppers Drug Mart",
-    "brand": "Shoppers Drug Mart",
-    "discount": "$135",
-    "item": "[SDM] Kobo Clara BW Black and White eReader",
-    "date": "2026-12-28T20:16:34+00:00",
-    "votes": 51,
+    "votes": -2,
     "posts": 33,
-    "giftCard": false,
-    "heat": 51
+    "giftCard": true,
+    "heat": 48
   },
   {
-    "title": "$100 Nintendo eShop Gift Card (Email Delivery) - $90 with code BWEF62",
-    "href": "https://forums.redflagdeals.com/newegg-100-nintendo-eshop-gift-card-email-delivery-90-code-bwef62-2838268/",
-    "dealer": "Newegg",
-    "brand": "Newegg",
-    "discount": "$100",
-    "item": "Nintendo eShop Gift Card Email Delivery - $90 with code BWEF62",
-    "date": "2026-12-28T15:10:25+00:00",
-    "votes": -1,
-    "posts": 5,
-    "giftCard": true,
-    "heat": 49
+    "title": "Anna's Quest FREE",
+    "href": "https://forums.redflagdeals.com/gogcom-annas-quest-free-2838503/",
+    "dealer": "GOG.com",
+    "brand": "GOG.com",
+    "discount": "FREE",
+    "item": "Anna's Quest",
+    "date": "2026-12-30T16:13:49+00:00",
+    "votes": 33,
+    "posts": 0,
+    "giftCard": false,
+    "heat": 33
+  },
+  {
+    "title": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
+    "href": "https://forums.redflagdeals.com/memory-express-wolfbox-mf70-handheld-portable-rechargeable-electric-air-duster-2838358/",
+    "dealer": "Memory Express",
+    "brand": "Memory Express",
+    "discount": "",
+    "item": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
+    "date": "2026-12-29T07:36:03+00:00",
+    "votes": 33,
+    "posts": 29,
+    "giftCard": false,
+    "heat": 33
   },
   {
     "title": "Organic cotton t shirt - $9.99",
@@ -99,20 +125,7 @@
     "item": "Organic cotton t shirt",
     "date": "2026-12-29T23:01:18+00:00",
     "votes": 29,
-    "posts": 13,
-    "giftCard": false,
-    "heat": 29
-  },
-  {
-    "title": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
-    "href": "https://forums.redflagdeals.com/memory-express-wolfbox-mf70-handheld-portable-rechargeable-electric-air-duster-2838358/",
-    "dealer": "Memory Express",
-    "brand": "Memory Express",
-    "discount": "",
-    "item": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
-    "date": "2026-12-29T07:36:03+00:00",
-    "votes": 29,
-    "posts": 24,
+    "posts": 15,
     "giftCard": false,
     "heat": 29
   },
@@ -130,29 +143,16 @@
     "heat": 27
   },
   {
-    "title": "Nintendo Switch 2 + Nintendo Switch Sports Resort Bundle for $525+tax",
-    "href": "https://forums.redflagdeals.com/best-buy-through-ubereats-nintendo-switch-2-nintendo-switch-sports-resort-bundle-525-tax-2838426/",
-    "dealer": "Best Buy through Ubereats",
-    "brand": "Best Buy through Ubereats",
-    "discount": "$525",
-    "item": "Nintendo Switch 2 + Nintendo Switch Sports Resort Bundle for +tax",
-    "date": "2026-12-29T20:49:21+00:00",
-    "votes": 20,
-    "posts": 16,
+    "title": "Week of 31st of December to 6th of January grocery round up (QUEBEC)",
+    "href": "https://forums.redflagdeals.com/multiple-week-31st-december-6th-january-grocery-round-up-quebec-2838489/",
+    "dealer": "Multiple",
+    "brand": "Multiple",
+    "discount": "",
+    "item": "Week of 31st of December to 6th of January grocery round up QUEBEC",
+    "date": "2026-12-30T09:39:19+00:00",
+    "votes": 25,
+    "posts": 5,
     "giftCard": false,
-    "heat": 20
-  },
-  {
-    "title": "Bath and Body Works Semi-Annual Sale for Hand Pump Soaps - $3.50",
-    "href": "https://forums.redflagdeals.com/bath-body-works-bath-body-works-semi-annual-sale-hand-pump-soaps-3-50-2838062/",
-    "dealer": "Bath & Body Works",
-    "brand": "Bath & Body Works",
-    "discount": "$3.50",
-    "item": "Bath and Body Works Semi-Annual Sale for Hand Pump Soaps",
-    "date": "2026-12-26T15:53:18+00:00",
-    "votes": 17,
-    "posts": 14,
-    "giftCard": false,
-    "heat": 17
+    "heat": 25
   }
 ]
