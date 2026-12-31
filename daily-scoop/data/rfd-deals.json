@@ -7,10 +7,10 @@
     "discount": "$3",
     "item": "Chapman’s Annual Coupon for 2027",
     "date": "2026-12-29T16:12:49+00:00",
-    "votes": 406,
-    "posts": 41,
+    "votes": 420,
+    "posts": 42,
     "giftCard": false,
-    "heat": 406
+    "heat": 420
   },
   {
     "title": "Costco West |Dec 28 - Jan 3| 329 pics| Week #52",
@@ -20,10 +20,36 @@
     "discount": "",
     "item": "West - Dec 28 - Jan 3 - 329 pics - Week #52",
     "date": "2026-12-29T06:28:54+00:00",
-    "votes": 106,
-    "posts": 21,
+    "votes": 112,
+    "posts": 22,
     "giftCard": false,
-    "heat": 106
+    "heat": 112
+  },
+  {
+    "title": "costco clothing deal",
+    "href": "https://forums.redflagdeals.com/costco-costco-clothing-deal-2838507/",
+    "dealer": "Costco",
+    "brand": "Costco",
+    "discount": "",
+    "item": "clothing deal",
+    "date": "2026-12-30T16:33:39+00:00",
+    "votes": 84,
+    "posts": 18,
+    "giftCard": false,
+    "heat": 84
+  },
+  {
+    "title": "Free Game - Another Crab's Treasure",
+    "href": "https://forums.redflagdeals.com/epic-games-free-game-another-crabs-treasure-2838501/",
+    "dealer": "Epic Games",
+    "brand": "Epic Games",
+    "discount": "Free",
+    "item": "Game - Another Crab's Treasure",
+    "date": "2026-12-30T16:07:42+00:00",
+    "votes": 66,
+    "posts": 2,
+    "giftCard": false,
+    "heat": 66
   },
   {
     "title": "Dollarama Deals (Dec 28, 2026)",
@@ -52,30 +78,17 @@
     "heat": 58
   },
   {
-    "title": "Free Game - Another Crab's Treasure",
-    "href": "https://forums.redflagdeals.com/epic-games-free-game-another-crabs-treasure-2838501/",
-    "dealer": "Epic Games",
-    "brand": "Epic Games",
-    "discount": "Free",
-    "item": "Game - Another Crab's Treasure",
-    "date": "2026-12-30T16:07:42+00:00",
-    "votes": 55,
-    "posts": 1,
-    "giftCard": false,
-    "heat": 55
-  },
-  {
-    "title": "costco clothing deal",
-    "href": "https://forums.redflagdeals.com/costco-costco-clothing-deal-2838507/",
+    "title": "Costco Scarborough /GTA Photo Report for Dec 28th - Jan 3rd 2026",
+    "href": "https://forums.redflagdeals.com/costco-costco-scarborough-gta-photo-report-dec-28th-jan-3rd-2026-2838328/",
     "dealer": "Costco",
     "brand": "Costco",
     "discount": "",
-    "item": "clothing deal",
-    "date": "2026-12-30T16:33:39+00:00",
-    "votes": 54,
-    "posts": 9,
+    "item": "Scarborough /GTA Photo Report for Dec 28th - Jan 3rd 2026",
+    "date": "2026-12-29T00:14:18+00:00",
+    "votes": 50,
+    "posts": 13,
     "giftCard": false,
-    "heat": 54
+    "heat": 50
   },
   {
     "title": "ebox ftth 1Gbps $55 montly (69) $100 gift card",
@@ -86,7 +99,7 @@
     "item": "ftth 1Gbps montly 69 $100 gift card",
     "date": "2026-12-26T21:56:00+00:00",
     "votes": -2,
-    "posts": 33,
+    "posts": 32,
     "giftCard": true,
     "heat": 48
   },
@@ -98,10 +111,10 @@
     "discount": "FREE",
     "item": "Anna's Quest",
     "date": "2026-12-30T16:13:49+00:00",
-    "votes": 33,
+    "votes": 39,
     "posts": 0,
     "giftCard": false,
-    "heat": 33
+    "heat": 39
   },
   {
     "title": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
@@ -111,10 +124,10 @@
     "discount": "",
     "item": "WolfBox MF70 - Handheld Portable Rechargeable Electric Air Duster",
     "date": "2026-12-29T07:36:03+00:00",
-    "votes": 33,
-    "posts": 29,
+    "votes": 38,
+    "posts": 31,
     "giftCard": false,
-    "heat": 33
+    "heat": 38
   },
   {
     "title": "Organic cotton t shirt - $9.99",
@@ -124,23 +137,10 @@
     "discount": "$9.99",
     "item": "Organic cotton t shirt",
     "date": "2026-12-29T23:01:18+00:00",
-    "votes": 29,
+    "votes": 31,
     "posts": 15,
     "giftCard": false,
-    "heat": 29
-  },
-  {
-    "title": "[SPC] get 50% off your next order of $30+ (up to $17 in savings)",
-    "href": "https://forums.redflagdeals.com/skip-spc-get-50-off-your-next-order-30-up-17-savings-2838040/",
-    "dealer": "Skip",
-    "brand": "Skip",
-    "discount": "50% off",
-    "item": "[SPC] get your next order of $30+ up to $17 in savings",
-    "date": "2026-12-26T07:28:05+00:00",
-    "votes": 27,
-    "posts": 9,
-    "giftCard": false,
-    "heat": 27
+    "heat": 31
   },
   {
     "title": "Week of 31st of December to 6th of January grocery round up (QUEBEC)",
@@ -150,9 +150,9 @@
     "discount": "",
     "item": "Week of 31st of December to 6th of January grocery round up QUEBEC",
     "date": "2026-12-30T09:39:19+00:00",
-    "votes": 25,
-    "posts": 5,
+    "votes": 30,
+    "posts": 6,
     "giftCard": false,
-    "heat": 25
+    "heat": 30
   }
 ]
