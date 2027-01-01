@@ -1,0 +1,307 @@
+{
+  "schemaVersion": 2,
+  "slug": "duo-lun-duo-zhou-mo-huo-dong",
+  "id": "2027-01-02",
+  "weekendStart": "2027-01-02",
+  "weekendEnd": "2027-01-03",
+  "dateLabel": "Sat, Jan 2 – Sun, Jan 3, 2027",
+  "shortDateLabel": "Jan 2–3 · Sat–Sun",
+  "updatedAt": "2027-01-01T16:00:00-05:00",
+  "refreshStatus": "ready",
+  "refreshSchedule": "Refreshed Fridays 4:00 PM (America/Toronto)",
+  "refreshWebhookUrl": "",
+  "verdict": {
+    "tone": "alert",
+    "headline": "Check Travel Impacts First",
+    "highlight": "Top impact: Front St E Westbound Closure (Sat 12:00–22:00; Sun 12:00–21:00)",
+    "counts": {
+      "events": 6,
+      "impacts": 2,
+      "deals": 7
+    }
+  },
+  "impacts": [
+    {
+      "id": "impact-front-st-e-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Front St E Westbound Closure",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Front St E (Cherry St to Trinity St)",
+      "startPoint": "Cherry St",
+      "endPoint": "Trinity St",
+      "dateRangeStart": "2027-01-02",
+      "dateRangeEnd": "2027-01-03",
+      "summary": "Westbound lanes closed for Distillery Winter Village closing weekend crowd control; eastbound traffic remains open one-way.",
+      "sourceName": "City of Toronto Traffic Alert",
+      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
+      "mapGeometry": {
+        "type": "polyline",
+        "segments": [
+          [
+            [
+              43.65242,
+              -79.35634
+            ],
+            [
+              43.65178,
+              -79.35968
+            ]
+          ]
+        ],
+        "pin": [
+          43.6521,
+          -79.35801
+        ]
+      }
+    },
+    {
+      "id": "impact-mill-trinity-distillery",
+      "category": "road_closure",
+      "severity": "major",
+      "subType": "road_full",
+      "title": "Mill St & Trinity St Full Closures",
+      "day": "Sat & Sun",
+      "time": "Sat 12:00–22:00; Sun 12:00–21:00",
+      "locationName": "Mill St (Parliament St to Cherry St) & Trinity St (Front St E to Mill St)",
+      "startPoint": "Parliament St / Front St E",
+      "endPoint": "Cherry St / Mill St",
+      "dateRangeStart": "2027-01-02",
+      "dateRangeEnd": "2027-01-03",
+      "summary": "Full street closures surround the Distillery District main entrances with very limited parking; take TTC 504 King to Distillery Loop or walk from King or Union stations.",
+      "sourceName": "City of Toronto Traffic Alert",
+      "sourceUrl": "https://www.toronto.ca/services-payments/streets-parking-transportation/road-restrictions-closures/road-restrictions/",
+      "mapGeometry": {
+        "type": "multi_polyline",
+        "segments": [
+          [
+            [
+              43.64972,
+              -79.36275
+            ],
+            [
+              43.65032,
+              -79.35948
+            ],
+            [
+              43.65093,
+              -79.3558
+            ]
+          ],
+          [
+            [
+              43.65178,
+              -79.35968
+            ],
+            [
+              43.65032,
+              -79.35948
+            ]
+          ]
+        ],
+        "pin": [
+          43.65105,
+          -79.35958
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "event-distillery-winter-village",
+      "category": "event",
+      "title": "The Distillery Winter Village — Final Weekend",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–22:00; Sun 10:00–21:00",
+      "locationName": "Distillery Historic District (55 Mill St)",
+      "summary": "Closing weekend for the seasonal winter village with 65,000+ lights, outdoor vendor cabins, and food trucks. General admission is free all weekend.",
+      "sourceName": "The Distillery Winter Village",
+      "sourceUrl": "https://thedistillerywintervillage.com/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.65005,
+          -79.3584
+        ]
+      }
+    },
+    {
+      "id": "event-cavalcade-of-lights",
+      "category": "event",
+      "title": "Cavalcade of Lights",
+      "day": "Sat & Sun",
+      "time": "Nightly 17:00–23:00 (Rink 10:00–22:00)",
+      "locationName": "Nathan Phillips Square (100 Queen St W)",
+      "summary": "Free illuminated winter installation surrounding the City Hall skating rink and Toronto sign, featuring festive light tunnels and family skating.",
+      "sourceName": "City of Toronto",
+      "sourceUrl": "https://www.toronto.ca/explore-enjoy/festivals-events/cavalcade-of-lights/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6525,
+          -79.3835
+        ]
+      }
+    },
+    {
+      "id": "event-cirque-twas-the-night-before",
+      "category": "event",
+      "title": "Cirque du Soleil — 'Twas the Night Before...",
+      "day": "Sat Only",
+      "time": "Sat 12:00 & 16:00",
+      "locationName": "Meridian Hall (1 Front St E)",
+      "summary": "Final two closing performances of Cirque du Soleil's holiday acrobatic spectacle before the production departs Toronto.",
+      "sourceName": "TO Live",
+      "sourceUrl": "https://www.tolive.com/Events-Page",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6468,
+          -79.3764
+        ]
+      }
+    },
+    {
+      "id": "event-rom-holidays",
+      "category": "event",
+      "title": "ROM for the Holidays — Closing Weekend",
+      "day": "Sat & Sun",
+      "time": "Sat & Sun 10:00–17:30",
+      "locationName": "Royal Ontario Museum (100 Queen's Park)",
+      "summary": "Closing weekend of extended seasonal programming featuring live cultural performances, pop-up family maker stations, and special winter exhibitions.",
+      "sourceName": "Royal Ontario Museum",
+      "sourceUrl": "https://www.rom.on.ca/whats-on/special-programs/rom-holidays",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6677,
+          -79.3948
+        ]
+      }
+    },
+    {
+      "id": "event-td-union-winter-roller",
+      "category": "event",
+      "title": "TD Union Winter Roller Express",
+      "day": "Sat & Sun",
+      "time": "Sat 11:00–23:00; Sun 11:00–20:30",
+      "locationName": "Union Station · TD West Carriageway (65 Front St W)",
+      "summary": "Free indoor retro roller-skating rink inside Union Station featuring complimentary roller skate rentals, live DJ beats, and beginner lessons.",
+      "sourceName": "Union Station Toronto",
+      "sourceUrl": "https://torontounion.ca/tdunionwinter/",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6456,
+          -79.3806
+        ]
+      }
+    },
+    {
+      "id": "event-raptors-vs-lakers",
+      "category": "event",
+      "title": "Toronto Raptors vs. Los Angeles Lakers",
+      "day": "Sun Only",
+      "time": "Sun 19:00",
+      "locationName": "Scotiabank Arena (40 Bay St)",
+      "summary": "High-profile NBA matchup drawing heavy arena crowds and evening pedestrian congestion along Bay Street and Union Station concourses.",
+      "sourceName": "NBA / Raptors",
+      "sourceUrl": "https://www.nba.com/raptors/game/0022600505-lakers-vs-raptors-toronto-on-01-03-2027",
+      "mapGeometry": {
+        "type": "point",
+        "pin": [
+          43.6435,
+          -79.3791
+        ]
+      }
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-bath-body-works-semi-annual",
+      "category": "deal",
+      "offerTag": "50–75% OFF",
+      "title": "Bath & Body Works — Semi-Annual Sale",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Semi-Annual Sale active with 50% to 75% off select body care, 3-wick candles, and hand soaps while supplies last at CF Toronto Eaton Centre.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/bath--body-works---semi-annual-sale-starts-now-7e84d"
+    },
+    {
+      "id": "deal-steve-madden-new-year",
+      "category": "deal",
+      "offerTag": "EXTRA 25% OFF",
+      "title": "Steve Madden — New Year Sale",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Take an extra 25% off all sale styles in-store at CF Toronto Eaton Centre through January 3, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/steve-madden---new-year-sale-25-off-sale-styles-e9fb4"
+    },
+    {
+      "id": "deal-bikini-village-boxing-week",
+      "category": "deal",
+      "offerTag": "EXTRA 50% OFF",
+      "title": "Bikini Village — Boxing Week Sale",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Get an extra 50% off select sale items with purchase of 2 or more markdown styles at CF Toronto Eaton Centre through January 3, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/bikini-village---boxing-weeksale-83b28"
+    },
+    {
+      "id": "deal-urban-planet-blowout",
+      "category": "deal",
+      "offerTag": "UP TO 80% OFF",
+      "title": "Urban Planet — Biggest Sale of the Year",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Storewide clearance up to 80% off select holiday and winter apparel valid in-store at CF Toronto Eaton Centre through January 3, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/urban-planet---set-your-alarms-for-the-biggest-sale-of-the-year-e2d85"
+    },
+    {
+      "id": "deal-harry-rosen-2-for-200",
+      "category": "deal",
+      "offerTag": "2 FOR $200",
+      "title": "Harry Rosen — Harold Dress Shirts & Polos Special",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Purchase any 2 Harold dress shirts or long-sleeve knit polos for $200 at CF Toronto Eaton Centre through January 4, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/harry-rosen---2-for-200-e635d"
+    },
+    {
+      "id": "deal-michael-kors-extra-50-off",
+      "category": "deal",
+      "offerTag": "EXTRA 50% OFF",
+      "title": "Michael Kors — Boxing Week Sale",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Enjoy an extra 50% off already reduced handbags, footwear, and accessories at CF Toronto Eaton Centre through January 3, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/michael-kors---boxing-day-sale-extra-50-off-sale-styles-23006"
+    },
+    {
+      "id": "deal-sport-chek-footwear-30-off",
+      "category": "deal",
+      "offerTag": "30% OFF",
+      "title": "Sport Chek — Running & Training Footwear Sale",
+      "day": "Sat & Sun",
+      "time": "Sat 10:00–21:00; Sun 11:00–19:00",
+      "locationName": "CF Toronto Eaton Centre (220 Yonge St)",
+      "summary": "Save 30% off our ticket price on select men's and women's running and training footwear at CF Toronto Eaton Centre through January 6, 2027.",
+      "sourceName": "CF Toronto Eaton Centre Offers",
+      "sourceUrl": "https://shops.cadillacfairview.com/property/cf-toronto-eaton-centre/offers/30-off-select-running--training-footwear--55110"
+    }
+  ]
+}
