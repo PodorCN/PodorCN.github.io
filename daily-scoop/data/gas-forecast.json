@@ -1,8 +1,8 @@
 {
-  "date": "2027-01-01",
-  "price": 144.9,
-  "change": -1.0,
+  "date": "2027-01-02",
+  "price": 151.9,
+  "change": 7.0,
   "source": "CityNews / En-Pro published forecast",
   "sourceUrl": "https://toronto.citynews.ca/toronto-gta-gas-prices/",
-  "updatedAt": "2026-12-31T22:00:14Z"
+  "updatedAt": "2027-01-01T21:46:09Z"
 }
