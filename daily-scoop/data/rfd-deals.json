@@ -7,10 +7,10 @@
     "discount": "FREE",
     "item": "❗PAYDAY 3❗- until January 7th @ 11am EST",
     "date": "2026-12-31T16:03:26+00:00",
-    "votes": 149,
+    "votes": 151,
     "posts": 10,
     "giftCard": false,
-    "heat": 149
+    "heat": 151
   },
   {
     "title": "Gift Card Deals and Discounts (2027) - Deals Posts Only!",
@@ -20,10 +20,10 @@
     "discount": "",
     "item": "Gift Card Deals and Discounts 2027 - Deals Posts Only!",
     "date": "2027-01-01T20:51:28+00:00",
-    "votes": 40,
+    "votes": 51,
     "posts": 3,
     "giftCard": true,
-    "heat": 90
+    "heat": 101
   },
   {
     "title": "SVP Sports cheap shoes and apparel",
@@ -39,19 +39,6 @@
     "heat": 82
   },
   {
-    "title": "Costco New year's Day tire sale, $60 to $100 off plus extra $65 giftcard for exec on Michelin. $50 to $150 off wheels",
-    "href": "https://forums.redflagdeals.com/costco-costco-new-years-day-tire-sale-60-100-off-plus-extra-65-giftcard-exec-michelin-50-150-off-wheels-2838703/",
-    "dealer": "Costco",
-    "brand": "Costco",
-    "discount": "$60",
-    "item": "New year's Day tire sale, to $100 off plus extra $65 giftcard for exec on Michelin. $50 to $150 off wheels",
-    "date": "2027-01-01T07:15:04+00:00",
-    "votes": 23,
-    "posts": 23,
-    "giftCard": true,
-    "heat": 73
-  },
-  {
     "title": "ebox ftth 1Gbps $55 montly (69) $100 gift card",
     "href": "https://forums.redflagdeals.com/ebox-ebox-ftth-1gbps-55-montly-69-100-gift-card-2838117/",
     "dealer": "ebox",
@@ -65,17 +52,30 @@
     "heat": 50
   },
   {
-    "title": "$30 off $150 at Costco via Ubereats - Code: COSTCO30FF. Valid Feb 1 to 14th",
-    "href": "https://forums.redflagdeals.com/uber-eats-30-off-150-costco-via-ubereats-code-costco30ff-valid-feb-1-14th-2838719/",
+    "title": "$30 off $150 at Costco via Ubereats - Code: COSTCO30OFF. Valid Feb 1 to 14th",
+    "href": "https://forums.redflagdeals.com/uber-eats-30-off-150-costco-via-ubereats-code-costco30off-valid-feb-1-14th-2838719/",
     "dealer": "Uber Eats",
     "brand": "Uber Eats",
     "discount": "$30 off",
-    "item": "$150 at Costco via Ubereats - Code - COSTCO30FF. Valid Feb 1 to 14th",
+    "item": "$150 at Costco via Ubereats - Code - COSTCO30OFF. Valid Feb 1 to 14th",
     "date": "2027-01-01T16:05:10+00:00",
-    "votes": 38,
-    "posts": 19,
+    "votes": 43,
+    "posts": 23,
     "giftCard": false,
-    "heat": 38
+    "heat": 43
+  },
+  {
+    "title": "Command & Conquer: Remastered Collection $2.99",
+    "href": "https://forums.redflagdeals.com/steam-command-conquer-remastered-collection-2-99-2838771/",
+    "dealer": "STEAM",
+    "brand": "STEAM",
+    "discount": "$2.99",
+    "item": "Command & Conquer - Remastered Collection",
+    "date": "2027-01-01T22:50:45+00:00",
+    "votes": 40,
+    "posts": 12,
+    "giftCard": false,
+    "heat": 40
   },
   {
     "title": "Week of 31st of December to 6th of January grocery round up (QUEBEC)",
@@ -91,6 +91,19 @@
     "heat": 35
   },
   {
+    "title": "Toronto- $55 CN Tower admission with included lunch. Jan 6-27",
+    "href": "https://forums.redflagdeals.com/cn-tower-toronto-55-cn-tower-admission-included-lunch-jan-6-27-2838734/",
+    "dealer": "CN Tower",
+    "brand": "CN Tower",
+    "discount": "$55",
+    "item": "Toronto admission with included lunch. Jan 6-27",
+    "date": "2027-01-01T19:30:12+00:00",
+    "votes": 31,
+    "posts": 17,
+    "giftCard": false,
+    "heat": 31
+  },
+  {
     "title": "Great Value Aluminum Foil 656 ft $13.00 or $11.70 with S&S (reg. $26.98)",
     "href": "https://forums.redflagdeals.com/walmart-great-value-aluminum-foil-656-ft-13-00-11-70-s-s-reg-26-98-2838453/",
     "dealer": "Walmart",
@@ -98,10 +111,10 @@
     "discount": "$13.00",
     "item": "Great Value Aluminum Foil 656 ft or $11.70 with S&S reg. $26.98",
     "date": "2026-12-30T02:52:03+00:00",
-    "votes": 27,
-    "posts": 6,
+    "votes": 29,
+    "posts": 7,
     "giftCard": false,
-    "heat": 27
+    "heat": 29
   },
   {
     "title": "Botan Calrose Rice - $13.98 (Location dependent)",
@@ -111,23 +124,10 @@
     "discount": "$13.98",
     "item": "Botan Calrose Rice - Location dependent",
     "date": "2026-12-31T21:28:19+00:00",
-    "votes": 25,
+    "votes": 27,
     "posts": 24,
     "giftCard": false,
-    "heat": 25
-  },
-  {
-    "title": "Toronto- $55 CN Tower admission with included lunch. Jan 6-27",
-    "href": "https://forums.redflagdeals.com/cn-tower-toronto-55-cn-tower-admission-included-lunch-jan-6-27-2838734/",
-    "dealer": "CN Tower",
-    "brand": "CN Tower",
-    "discount": "$55",
-    "item": "Toronto admission with included lunch. Jan 6-27",
-    "date": "2027-01-01T19:30:12+00:00",
-    "votes": 24,
-    "posts": 14,
-    "giftCard": false,
-    "heat": 24
+    "heat": 27
   },
   {
     "title": "48 x 96 in. Poly Canadian Flag - $14.99",
@@ -137,22 +137,22 @@
     "discount": "$14.99",
     "item": "48 x 96 in. Poly Canadian Flag",
     "date": "2027-01-01T13:35:46+00:00",
-    "votes": 20,
-    "posts": 14,
+    "votes": 24,
+    "posts": 15,
     "giftCard": false,
-    "heat": 20
+    "heat": 24
   },
   {
-    "title": "SteelSeries Arctis Nova Pro Wireless Multi-System Gaming Headset - Black/White - 199$",
-    "href": "https://forums.redflagdeals.com/amazon-ca-steelseries-arctis-nova-pro-wireless-multi-system-gaming-headset-black-white-199-2838495/",
-    "dealer": "Amazon.ca",
-    "brand": "Amazon.ca",
-    "discount": "",
-    "item": "SteelSeries Arctis Nova Pro Wireless Multi-System Gaming Headset - Black/White - 199$",
-    "date": "2026-12-30T14:33:40+00:00",
-    "votes": 19,
-    "posts": 30,
+    "title": "FoodSaver Mini Handheld Cordless Vacuum Sealer with Charging Dock, $40 ($30 off)",
+    "href": "https://forums.redflagdeals.com/costco-foodsaver-mini-handheld-cordless-vacuum-sealer-charging-dock-40-30-off-2838766/",
+    "dealer": "Costco",
+    "brand": "Costco",
+    "discount": "$40",
+    "item": "FoodSaver Mini Handheld Cordless Vacuum Sealer with Charging Dock, $30 off",
+    "date": "2027-01-01T21:35:29+00:00",
+    "votes": 23,
+    "posts": 19,
     "giftCard": false,
-    "heat": 19
+    "heat": 23
   }
 ]
